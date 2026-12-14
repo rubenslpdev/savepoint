@@ -1,13 +1,235 @@
 @import "tailwindcss";
 
-html,
-body,
-#root {
-  min-height: 100%;
+/* Local font files (also linked from Google Fonts in index.html) */
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("./assets/fonts/Press_Start_2P/PressStart2P-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
 
-body {
-  margin: 0;
-  background-color: #283c43;
-  color: #bac9ce;
+@font-face {
+  font-family: "Silkscreen";
+  src: url("./assets/fonts/Silkscreen/Silkscreen-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  src: url("./assets/fonts/Silkscreen/Silkscreen-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrains_Mono/JetBrainsMono-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/JetBrains_Mono/JetBrainsMono-Italic-VariableFont_wght.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("./assets/fonts/Space_Mono/SpaceMono-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("./assets/fonts/Space_Mono/SpaceMono-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("./assets/fonts/Space_Mono/SpaceMono-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("./assets/fonts/Space_Mono/SpaceMono-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme {
+  /* 16-bit RPG palette */
+  --color-bg-main: #283c43;
+  --color-bg-content: #446668;
+  --color-bg-grid: #2e454d;
+
+  --color-surface-purple: #535262;
+  --color-surface-teal: #446668;
+  --color-surface-light: #749493;
+  --color-surface-dark: #393d43;
+
+  --color-logo-yellow: #ecc333;
+  --color-accent-yellow: #fec736;
+  --color-accent-green: #9edd46;
+  --color-logo-gray: #393d43;
+  --color-accent-red: #ea676d;
+  --color-accent-coral: #fc9979;
+  --color-text-main: #bac9ce;
+  --color-text-dim: #8fa6ad;
+
+  --color-pixel-outline: #141a22;
+
+  /* Typography */
+  --font-pixel: "Press Start 2P", "Silkscreen", monospace;
+  --font-display: "Silkscreen", "Press Start 2P", monospace;
+  --font-body: "JetBrains Mono", "Space Mono", monospace;
+
+  /* Hard offset shadows with a dark pixel outline */
+  --shadow-pixel-sm: 2px 2px 0 0 #141a22;
+  --shadow-pixel: 4px 4px 0 0 #141a22;
+  --shadow-pixel-lg: 6px 6px 0 0 #141a22;
+  --shadow-pixel-outline: 0 0 0 2px #141a22, 4px 4px 0 0 #141a22;
+
+  /* Stepped 16-bit animations */
+  --animate-pixel-bob: pixel-bob 0.9s steps(4) infinite;
+  --animate-pixel-blink: pixel-blink 1s steps(4) infinite;
+  --animate-pixel-pop: pixel-pop 0.3s steps(6) both;
+  --animate-pixel-shake: pixel-shake 0.3s steps(6) 1;
+}
+
+@keyframes pixel-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pixel-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pixel-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@utility pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@utility bg-pixel-grid {
+  background-color: var(--color-bg-main);
+  background-image:
+    linear-gradient(to right, var(--color-bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-bg-grid) 1px, transparent 1px);
+  background-size: 90px 90px;
+}
+
+@utility pixel-press {
+  transition:
+    transform 75ms steps(2),
+    box-shadow 75ms steps(2);
+}
+
+@utility pixel-press-active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+@utility animate-steps-4 {
+  animation-timing-function: steps(4);
+}
+
+@utility animate-steps-6 {
+  animation-timing-function: steps(6);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-pixel);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    border-radius: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-yellow);
+    color: var(--color-pixel-outline);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent-yellow);
+    outline-offset: 3px;
+  }
 }
