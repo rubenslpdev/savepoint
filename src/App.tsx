@@ -1,38 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
+import { BacklogView } from './components/backlog'
 import { DashboardView } from './components/dashboard'
 import { DemoBar, Footer, TopBar } from './components/layout'
-import { PixelBadge, PixelButton, PixelCard, PixelModal } from './components/ui'
+import { PixelBadge, PixelButton, PixelModal } from './components/ui'
 import { useSavePointStore } from './hooks/useSavePointStore'
-import type { AppView, PlayerProfile } from './types/game'
+import type { AppView } from './types/game'
 import {
   playSelect,
   setSfxEnabled as configureSfx,
 } from './utils/sound'
-
-function BacklogPlaceholder({ profile }: { profile: PlayerProfile }) {
-  return (
-    <PixelCard variant="teal" padding="lg" className="animate-pixel-pop">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <p className="font-pixel text-[9px] uppercase leading-relaxed text-accent-yellow">
-            Backlog · {profile.name}
-          </p>
-          <h2 className="mt-2 font-pixel text-sm leading-relaxed text-accent-green sm:text-base">
-            Completed Games Library
-          </h2>
-        </div>
-        <PixelBadge variant="coral">{profile.games.length} Games</PixelBadge>
-      </div>
-      <p className="mt-3 max-w-2xl font-body text-xs leading-relaxed text-text-main/85">
-        {profile.tagline}
-      </p>
-      <p className="mt-6 border-t-2 border-pixel-outline pt-4 font-body text-xs leading-relaxed text-text-dim">
-        The filterable cover grid and game detail modal will fill this view.
-      </p>
-    </PixelCard>
-  )
-}
 
 function App() {
   const {
@@ -85,7 +62,7 @@ function App() {
             {activeView === 'dashboard' ? (
               <DashboardView profile={activeProfile} />
             ) : (
-              <BacklogPlaceholder profile={activeProfile} />
+              <BacklogView key={activeProfile.id} profile={activeProfile} />
             )}
           </motion.div>
         </AnimatePresence>
