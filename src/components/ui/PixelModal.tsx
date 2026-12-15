@@ -77,7 +77,7 @@ export function PixelModal({
             aria-labelledby={titleId}
             tabIndex={-1}
             className={[
-              'flex max-h-[90vh] w-full flex-col rounded-none border-4 border-pixel-outline bg-surface-purple text-text-main shadow-pixel-lg outline-none',
+              'flex max-h-[90dvh] w-full flex-col rounded-none border-4 border-pixel-outline bg-surface-purple text-text-main shadow-pixel-lg outline-none',
               SIZE_CLASSES[size],
               className,
             ]
@@ -106,7 +106,7 @@ export function PixelModal({
               </PixelButton>
             </header>
 
-            <div className="min-h-0 flex-1 overflow-y-auto p-4 font-body text-sm leading-relaxed sm:p-6">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 font-body text-sm leading-relaxed sm:p-6">
               {children}
             </div>
 

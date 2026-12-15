@@ -143,7 +143,7 @@ export function LevelUpToast({
               role="dialog"
               aria-modal="true"
               aria-labelledby="level-up-title"
-              className="relative z-10 w-full max-w-md border-4 border-pixel-outline bg-surface-purple p-5 text-center shadow-pixel-lg sm:p-7"
+              className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain border-4 border-pixel-outline bg-surface-purple p-5 text-center shadow-pixel-lg sm:p-7"
               initial={{ opacity: 0, scale: 0.82, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 10 }}
@@ -178,6 +178,7 @@ export function LevelUpToast({
               <PixelButton
                 variant="primary"
                 className="mt-5"
+                autoFocus
                 onClick={() => {
                   playClick()
                   onDismiss()

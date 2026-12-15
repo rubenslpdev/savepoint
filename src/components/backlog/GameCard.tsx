@@ -21,7 +21,7 @@ export function GameCard({ game, onSelect }: GameCardProps) {
       type="button"
       onClick={handleSelect}
       aria-label={`Open details for ${game.title}`}
-      className="pixel-press group flex h-full cursor-pointer flex-col rounded-none border-4 border-pixel-outline bg-surface-purple text-left shadow-pixel outline-none transition-transform hover:-translate-y-0.5 hover:shadow-pixel-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+      className="pixel-press group flex h-full cursor-pointer flex-col rounded-none border-4 border-pixel-outline bg-surface-purple text-left shadow-pixel transition-transform hover:-translate-y-0.5 hover:shadow-pixel-lg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
     >
       <span className="relative block aspect-[2/3] w-full overflow-hidden border-b-4 border-pixel-outline bg-bg-main">
         <img

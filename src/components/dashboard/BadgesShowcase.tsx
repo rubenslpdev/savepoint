@@ -67,7 +67,7 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
               tabIndex={0}
               title={badge.requirement}
               aria-label={`${badge.name}: ${statusLabel}. ${badge.requirement}. ${badge.progressText}`}
-              className="group relative list-none outline-none focus-visible:[&>div:first-child]:border-accent-yellow"
+              className="group relative list-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow focus-visible:[&>div:first-child]:border-accent-yellow"
             >
               <div
                 className={[

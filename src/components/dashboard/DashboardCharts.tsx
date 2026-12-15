@@ -86,7 +86,7 @@ export function DashboardCharts({
 
   return (
     <section aria-label="Dashboard charts" className="grid gap-5 lg:grid-cols-2">
-      <PixelCard variant="teal" padding="md" className="flex flex-col">
+      <PixelCard variant="teal" padding="md" className="flex min-w-0 flex-col">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="font-pixel text-[10px] uppercase leading-relaxed text-accent-yellow sm:text-xs">
@@ -163,7 +163,7 @@ export function DashboardCharts({
         </div>
       </PixelCard>
 
-      <PixelCard variant="purple" padding="md" className="flex flex-col">
+      <PixelCard variant="purple" padding="md" className="flex min-w-0 flex-col">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="font-pixel text-[10px] uppercase leading-relaxed text-accent-yellow sm:text-xs">
