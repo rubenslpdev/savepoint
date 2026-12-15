@@ -148,4 +148,17 @@ export interface MonthCompletionDatum {
   hours: number
 }
 
+export interface GameCatalogEntry {
+  id: string
+  title: string
+  coverUrl: string
+  developer: string
+  releaseYear: number
+  genres: Genre[]
+  /** Suggested platform for new entries; the user can change it before saving. */
+  defaultPlatform: Platform
+  /** Featured in the one-click preset chips of the Add Game modal. */
+  isPreset: boolean
+}
+
 export type AppView = 'dashboard' | 'backlog'
