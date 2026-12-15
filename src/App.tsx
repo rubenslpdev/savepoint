@@ -27,7 +27,6 @@ function App() {
     sfxEnabled,
     setSfxEnabled,
     addGame,
-    resetToDefaults,
   } = useSavePointStore()
 
   const [activeView, setActiveView] = useState<AppView>('dashboard')
@@ -67,11 +66,6 @@ function App() {
     })
   }
 
-  const handleReset = () => {
-    setNotification(null)
-    resetToDefaults()
-  }
-
   return (
     <div className="flex min-h-screen flex-col bg-pixel-grid text-text-main">
       <TopBar
@@ -83,11 +77,7 @@ function App() {
         }}
       />
 
-      <NavBar
-        activeView={activeView}
-        onViewChange={setActiveView}
-        onReset={handleReset}
-      />
+      <NavBar activeView={activeView} onViewChange={setActiveView} />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <h1 className="sr-only">Save Point — 16-bit game completion tracker</h1>
