@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
+import { DashboardView } from './components/dashboard'
 import { DemoBar, Footer, TopBar } from './components/layout'
 import { PixelBadge, PixelButton, PixelCard, PixelModal } from './components/ui'
 import { useSavePointStore } from './hooks/useSavePointStore'
@@ -8,41 +9,6 @@ import {
   playSelect,
   setSfxEnabled as configureSfx,
 } from './utils/sound'
-
-function DashboardPlaceholder({ profile }: { profile: PlayerProfile }) {
-  return (
-    <PixelCard variant="dark" padding="lg" className="animate-pixel-pop">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-        <img
-          src={profile.avatar}
-          alt={`${profile.playerName} pixel avatar`}
-          className="pixelated h-20 w-20 shrink-0 border-4 border-pixel-outline bg-surface-purple shadow-pixel"
-        />
-        <div className="min-w-0 flex-1">
-          <p className="font-pixel text-[9px] uppercase leading-relaxed text-accent-green">
-            Dashboard · {profile.name}
-          </p>
-          <h2 className="mt-2 font-pixel text-sm leading-relaxed text-accent-yellow sm:text-base">
-            {profile.playerName}&apos;s Player Card
-          </h2>
-          <p className="mt-2 max-w-2xl font-body text-xs leading-relaxed text-text-main/85">
-            {profile.tagline}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <PixelBadge variant="green">
-              {profile.games.length} Completed Games
-            </PixelBadge>
-            <PixelBadge variant="yellow">Profile Ready</PixelBadge>
-          </div>
-        </div>
-      </div>
-      <p className="mt-6 border-t-2 border-pixel-outline pt-4 font-body text-xs leading-relaxed text-text-dim">
-        Player status card, KPI cards, charts, and achievements will fill this
-        dashboard view.
-      </p>
-    </PixelCard>
-  )
-}
 
 function BacklogPlaceholder({ profile }: { profile: PlayerProfile }) {
   return (
@@ -117,7 +83,7 @@ function App() {
             transition={{ duration: 0.16, ease: 'linear' }}
           >
             {activeView === 'dashboard' ? (
-              <DashboardPlaceholder profile={activeProfile} />
+              <DashboardView profile={activeProfile} />
             ) : (
               <BacklogPlaceholder profile={activeProfile} />
             )}
