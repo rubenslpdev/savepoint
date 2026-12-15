@@ -20,7 +20,7 @@ export function TopBar({ onDashboard, onNewGame }: TopBarProps) {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-bg-content">
+    <header className="sticky top-0 z-40 bg-surface-purple">
       <div className="relative mx-auto flex max-w-7xl items-center justify-center px-4 py-3 sm:px-6 lg:px-8">
         <button
           type="button"

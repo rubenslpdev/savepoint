@@ -27,7 +27,7 @@ export function NavBar({ activeView, onViewChange }: NavBarProps) {
   }
 
   return (
-    <section aria-label="View navigation" className="bg-surface-purple">
+    <section aria-label="View navigation" className="bg-bg-content">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
         <nav
           aria-label="Main views"
