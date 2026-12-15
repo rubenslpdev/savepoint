@@ -1,3 +1,4 @@
+import portrait from '../assets/imgs/portrait.jpeg'
 import type {
   Game,
   GameCatalogEntry,
@@ -518,9 +519,9 @@ export const MOCK_PROFILES: readonly PlayerProfile[] = [
   {
     id: 'rpg-fanatic',
     name: 'RPG Fanatic',
-    playerName: 'Aria',
+    playerName: 'X0_CaptainAlpaca_0X',
     tagline: 'Epic quests, deep builds, and 100-hour save files.',
-    avatar: getPlayerAvatarDataUri('Aria'),
+    avatar: portrait,
     games: RPG_FANATIC_GAMES,
   },
   {

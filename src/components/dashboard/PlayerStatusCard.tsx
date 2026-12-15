@@ -62,10 +62,10 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
           </div>
 
           <div className="min-w-0 pt-1">
-            <span className="font-pixel text-[9px] uppercase leading-relaxed tracking-[0.16em] text-accent-green">
+            <span className="font-pixel text-[10px] uppercase leading-relaxed tracking-[0.16em] text-accent-green sm:text-xs">
               Player Status
             </span>
-            <h2 className="mt-2 break-words font-pixel text-base leading-relaxed text-text-main sm:text-lg">
+            <h2 className="mt-2 break-words font-pixel text-lg font-bold leading-tight tracking-wide text-text-main sm:text-2xl lg:text-3xl">
               {profile.playerName}
             </h2>
             <p className="mt-1.5 font-pixel text-[9px] leading-relaxed tracking-wide text-accent-yellow sm:text-[10px]">
@@ -80,7 +80,7 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
         <div className="min-w-0 flex-1 lg:border-l lg:border-line lg:pl-8">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
             <div>
-              <p className="font-pixel text-[9px] uppercase leading-none tracking-[0.16em] text-text-dim">
+              <p className="font-pixel text-[10px] uppercase leading-none tracking-[0.16em] text-text-dim sm:text-xs">
                 Experience
               </p>
               <p className="mt-1.5 font-pixel text-xl leading-none text-accent-yellow sm:text-2xl">

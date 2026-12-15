@@ -30,20 +30,15 @@ export function DashboardView({ profile }: DashboardViewProps) {
     }, [profile.games])
 
   return (
-    <div className="grid gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start xl:grid-cols-[minmax(0,1fr)_360px]">
-      <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
-        <PlayerStatusCard profile={profile} />
-        <KpiGrid kpis={kpis} />
-        <DashboardCharts
-          genreHours={genreHours}
-          yearlyCompletions={yearlyCompletions}
-          monthlyCompletions={monthlyCompletions}
-        />
-      </div>
-
-      <div className="min-w-0">
-        <BadgesShowcase badges={badges} />
-      </div>
+    <div className="flex flex-col gap-5 sm:gap-6">
+      <PlayerStatusCard profile={profile} />
+      <KpiGrid kpis={kpis} />
+      <DashboardCharts
+        genreHours={genreHours}
+        yearlyCompletions={yearlyCompletions}
+        monthlyCompletions={monthlyCompletions}
+      />
+      <BadgesShowcase badges={badges} />
     </div>
   )
 }

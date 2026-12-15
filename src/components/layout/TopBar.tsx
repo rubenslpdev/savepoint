@@ -45,7 +45,7 @@ export function TopBar({
             className="h-5 w-5 shrink-0 text-text-dim sm:h-6 sm:w-6"
             aria-hidden="true"
           />
-          <span className="hidden font-pixel text-sm uppercase leading-none tracking-[0.08em] text-logo-yellow sm:inline sm:text-lg">
+          <span className="hidden font-pixel text-sm uppercase leading-none tracking-[0.08em] text-accent-green sm:inline sm:text-lg">
             Point
           </span>
         </button>

@@ -95,7 +95,7 @@ export function DashboardCharts({
       <PixelCard variant="purple" padding="md" className="flex min-w-0 flex-col">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-pixel text-[10px] uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-xs">
+            <h2 className="font-pixel text-xs uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-sm">
               Hours by Genre
             </h2>
             <p className="mt-1.5 font-body text-[10px] leading-relaxed text-text-dim">
@@ -170,7 +170,7 @@ export function DashboardCharts({
       <PixelCard variant="purple" padding="md" className="flex min-w-0 flex-col">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-pixel text-[10px] uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-xs">
+            <h2 className="font-pixel text-xs uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-sm">
               Completion Timeline
             </h2>
             <p className="mt-1.5 font-body text-[10px] leading-relaxed text-text-dim">
