@@ -1,4 +1,5 @@
-import { Gamepad, Home, Plus, Save } from 'pixelarticons/react'
+import { Gamepad, Home, Plus } from 'pixelarticons/react'
+import logo from '../../assets/imgs/logo.png'
 import type { AppView } from '../../types/game'
 import { playClick } from '../../utils/sound'
 import { PixelButton, SegmentedControl } from '../ui'
@@ -38,16 +39,11 @@ export function TopBar({
           aria-label="Save Point — go to Dashboard"
           className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg"
         >
-          <span className="font-pixel text-sm uppercase leading-none tracking-[0.08em] text-accent-yellow sm:text-lg">
-            Save
-          </span>
-          <Save
-            className="h-5 w-5 shrink-0 text-text-dim sm:h-6 sm:w-6"
-            aria-hidden="true"
+          <img
+            src={logo}
+            alt="Save Point"
+            className="h-5 w-auto shrink-0 sm:h-8"
           />
-          <span className="hidden font-pixel text-sm uppercase leading-none tracking-[0.08em] text-accent-green sm:inline sm:text-lg">
-            Point
-          </span>
         </button>
 
         <div className="flex items-center gap-2 sm:gap-3">

@@ -519,7 +519,7 @@ export const MOCK_PROFILES: readonly PlayerProfile[] = [
   {
     id: 'rpg-fanatic',
     name: 'RPG Fanatic',
-    playerName: 'X0_CaptainAlpaca_0X',
+    playerName: 'EdgeLord',
     tagline: 'Epic quests, deep builds, and 100-hour save files.',
     avatar: portrait,
     games: RPG_FANATIC_GAMES,

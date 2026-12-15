@@ -38,67 +38,28 @@ const RARITY_TONES: Record<BadgeRarity, string> = {
 }
 
 const PREVIEW_COUNT = 5
-const PREVIEW_UNLOCKED_COUNT = 3
 
-/**
- * Builds the collapsed showcase: five cards with three unlocked badges and
- * two locked ones, filling any missing slots with locked preview entries.
- */
-function buildPreviewBadges(badges: BadgeProgress[]): BadgeProgress[] {
-  const preview: BadgeProgress[] = []
-  const usedIds = new Set<string>()
-
-  for (const badge of badges) {
-    if (preview.length >= PREVIEW_UNLOCKED_COUNT) break
-    if (!badge.unlocked) continue
-    preview.push(badge)
-    usedIds.add(badge.id)
-  }
-
-  for (const badge of badges) {
-    if (preview.length >= PREVIEW_COUNT) break
-    if (badge.unlocked || usedIds.has(badge.id)) continue
-    preview.push(badge)
-    usedIds.add(badge.id)
-  }
-
-  for (const badge of badges) {
-    if (preview.length >= PREVIEW_COUNT) break
-    if (usedIds.has(badge.id)) continue
-
-    const fillAsLocked = preview.length >= PREVIEW_UNLOCKED_COUNT
-    preview.push(
-      fillAsLocked
-        ? {
-            ...badge,
-            unlocked: false,
-            progress: 0,
-            progressText: 'Not unlocked yet',
-          }
-        : badge,
-    )
-    usedIds.add(badge.id)
-  }
-
-  return preview
+function sortBadgesLockedFirst(badges: BadgeProgress[]): BadgeProgress[] {
+  return [...badges].sort(
+    (first, second) => Number(first.unlocked) - Number(second.unlocked),
+  )
 }
 
 export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
   const [showAll, setShowAll] = useState(false)
 
   const { previewBadges, remainingBadges } = useMemo(() => {
-    const preview = buildPreviewBadges(badges)
-    const previewIds = new Set(preview.map((badge) => badge.id))
+    const orderedBadges = sortBadgesLockedFirst(badges)
     return {
-      previewBadges: preview,
-      remainingBadges: badges.filter((badge) => !previewIds.has(badge.id)),
+      previewBadges: orderedBadges.slice(0, PREVIEW_COUNT),
+      remainingBadges: orderedBadges.slice(PREVIEW_COUNT),
     }
   }, [badges])
 
   const visibleBadges = showAll
     ? [...previewBadges, ...remainingBadges]
     : previewBadges
-  const unlockedCount = visibleBadges.filter((badge) => badge.unlocked).length
+  const unlockedCount = badges.filter((badge) => badge.unlocked).length
 
   const toggleShowAll = () => {
     playClick()

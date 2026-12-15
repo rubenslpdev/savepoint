@@ -1,5 +1,7 @@
 # Save Point
 
+![Save Point logo](src/assets/imgs/logo.png)
+
 Save Point is an interactive, front-end-only portfolio prototype of a personal video game completion tracker with 16-bit RPG style gamification. It ships with rich mock profiles, awards XP for completed games, unlocks achievements, and shows completion statistics through retro-styled charts. All data is stored locally in the browser so the demo works without a backend or login.
 
 ## Features

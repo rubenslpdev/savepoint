@@ -1,4 +1,5 @@
-import { Save, Volume, VolumeX } from 'pixelarticons/react'
+import { Volume, VolumeX } from 'pixelarticons/react'
+import icon from '../../assets/imgs/icon.png'
 import { PixelButton } from '../ui'
 
 export interface FooterProps {
@@ -12,7 +13,12 @@ export function Footer({ sfxEnabled, onToggleSfx }: FooterProps) {
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-5 sm:flex-row sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-bg-content text-logo-yellow">
-            <Save className="h-5 w-5" aria-hidden="true" />
+            <img
+              src={icon}
+              alt=""
+              aria-hidden="true"
+              className="pixelated h-6 w-6 object-contain"
+            />
           </span>
           <div>
             <p className="font-pixel text-[9px] uppercase leading-relaxed tracking-wide text-accent-yellow">
