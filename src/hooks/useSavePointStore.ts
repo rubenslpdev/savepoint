@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { MOCK_PROFILES } from '../data/mockGames'
 import type { Game, PlayerProfile } from '../types/game'
+import { setSfxEnabled as configureSfx } from '../utils/sound'
 import {
   loadState,
   resetToDefaults as resetStorageToDefaults,
@@ -27,6 +28,10 @@ export function useSavePointStore(): UseSavePointStoreResult {
   useEffect(() => {
     saveState(state)
   }, [state])
+
+  useEffect(() => {
+    configureSfx(state.sfxEnabled)
+  }, [state.sfxEnabled])
 
   const profiles = useMemo<PlayerProfile[]>(
     () =>
