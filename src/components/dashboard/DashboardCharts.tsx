@@ -85,7 +85,7 @@ export function DashboardCharts({
   }
 
   return (
-    <section aria-label="Dashboard charts" className="grid gap-5 lg:grid-cols-2">
+    <section aria-label="Dashboard charts" className="grid gap-5 xl:grid-cols-2">
       <PixelCard variant="teal" padding="md" className="flex min-w-0 flex-col">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>

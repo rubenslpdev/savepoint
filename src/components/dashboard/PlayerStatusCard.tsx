@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { calculateTotalXP, getLevelProgress } from '../../utils/gamification'
 import type { PlayerProfile } from '../../types/game'
-import { PixelBadge, PixelCard } from '../ui'
+import { PixelCard } from '../ui'
 
 export interface PlayerStatusCardProps {
   profile: PlayerProfile
@@ -32,14 +32,9 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
           </div>
 
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-pixel text-[8px] uppercase leading-relaxed text-accent-green sm:text-[9px]">
-                Player Status
-              </span>
-              <PixelBadge variant="yellow" size="sm">
-                {profile.name}
-              </PixelBadge>
-            </div>
+            <span className="font-pixel text-[8px] uppercase leading-relaxed text-accent-green sm:text-[9px]">
+              Player Status
+            </span>
             <h2 className="mt-2 break-words font-pixel text-sm leading-relaxed text-text-main sm:text-base">
               {profile.playerName}
             </h2>

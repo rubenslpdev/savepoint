@@ -55,7 +55,7 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
         </PixelBadge>
       </div>
 
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
         {badges.map((badge) => {
           const Icon = BADGE_ICONS[badge.icon] ?? Trophy
           const percent = Math.round(badge.progress * 100)

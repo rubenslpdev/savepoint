@@ -3,7 +3,7 @@ import { GENRES, PLATFORMS } from '../types/game'
 import type { Game, Genre, HeartRating, Platform } from '../types/game'
 
 export const STORAGE_KEY = 'savepoint:v1:state'
-export const DEFAULT_SFX_ENABLED = false
+export const DEFAULT_SFX_ENABLED = true
 
 export interface SavePointState {
   activeProfileId: string
@@ -147,11 +147,7 @@ function normalizeState(value: unknown): SavePointState {
   const defaults = createDefaultState()
   if (!isRecord(value)) return defaults
 
-  const activeProfileId =
-    typeof value.activeProfileId === 'string' &&
-    MOCK_PROFILES.some((profile) => profile.id === value.activeProfileId)
-      ? value.activeProfileId
-      : defaults.activeProfileId
+  const activeProfileId = DEFAULT_PROFILE_ID
 
   const gamesByProfile: Record<string, Game[]> = { ...defaults.gamesByProfile }
 

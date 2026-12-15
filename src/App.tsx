@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useState } from 'react'
 import { BacklogView } from './components/backlog'
 import { DashboardView } from './components/dashboard'
-import { DemoBar, Footer, TopBar } from './components/layout'
+import { Footer, NavBar, TopBar } from './components/layout'
 import {
   AddGameModal,
   LevelUpToast,
@@ -23,10 +23,7 @@ import {
 
 function App() {
   const {
-    profiles,
     activeProfile,
-    activeProfileId,
-    setActiveProfile,
     sfxEnabled,
     setSfxEnabled,
     addGame,
@@ -78,21 +75,17 @@ function App() {
   return (
     <div className="flex min-h-screen flex-col bg-pixel-grid text-text-main">
       <TopBar
-        activeView={activeView}
-        onViewChange={setActiveView}
+        onDashboard={() => setActiveView('dashboard')}
         onNewGame={() => {
           setNotification(null)
           setNewGameSession((session) => session + 1)
           setNewGameOpen(true)
         }}
-        sfxEnabled={sfxEnabled}
-        onToggleSfx={handleToggleSfx}
       />
 
-      <DemoBar
-        profiles={profiles}
-        activeProfileId={activeProfileId}
-        onProfileChange={setActiveProfile}
+      <NavBar
+        activeView={activeView}
+        onViewChange={setActiveView}
         onReset={handleReset}
       />
 
@@ -115,7 +108,7 @@ function App() {
         </AnimatePresence>
       </main>
 
-      <Footer />
+      <Footer sfxEnabled={sfxEnabled} onToggleSfx={handleToggleSfx} />
 
       <AddGameModal
         key={newGameSession}

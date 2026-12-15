@@ -63,7 +63,7 @@ export function KpiGrid({ kpis }: KpiGridProps) {
 
   return (
     <section aria-label="Dashboard key metrics">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {items.map(({ label, value, helper, icon: Icon, iconTone }) => {
           const isLongValue = value.length > 8
           return (

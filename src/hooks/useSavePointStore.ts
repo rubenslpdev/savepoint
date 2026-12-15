@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { MOCK_PROFILES } from '../data/mockGames'
+import { DEFAULT_PROFILE_ID, MOCK_PROFILES } from '../data/mockGames'
 import type { Game, PlayerProfile } from '../types/game'
 import { setSfxEnabled as configureSfx } from '../utils/sound'
 import {
@@ -11,11 +11,8 @@ import {
 
 export interface UseSavePointStoreResult {
   state: SavePointState
-  profiles: PlayerProfile[]
   activeProfile: PlayerProfile
-  activeProfileId: string
   sfxEnabled: boolean
-  setActiveProfile: (profileId: string) => void
   setSfxEnabled: (enabled: boolean) => void
   toggleSfx: () => void
   addGame: (game: Game) => void
@@ -33,27 +30,13 @@ export function useSavePointStore(): UseSavePointStoreResult {
     configureSfx(state.sfxEnabled)
   }, [state.sfxEnabled])
 
-  const profiles = useMemo<PlayerProfile[]>(
-    () =>
-      MOCK_PROFILES.map((profile) => ({
-        ...profile,
-        games: state.gamesByProfile[profile.id] ?? [],
-      })),
-    [state.gamesByProfile],
-  )
-
-  const activeProfile =
-    profiles.find((profile) => profile.id === state.activeProfileId) ??
-    profiles[0]
-
-  const setActiveProfile = useCallback((profileId: string) => {
-    if (!MOCK_PROFILES.some((profile) => profile.id === profileId)) return
-    setState((previous) =>
-      previous.activeProfileId === profileId
-        ? previous
-        : { ...previous, activeProfileId: profileId },
-    )
-  }, [])
+  const activeProfile = useMemo<PlayerProfile>(() => {
+    const baseProfile = MOCK_PROFILES[0]
+    return {
+      ...baseProfile,
+      games: state.gamesByProfile[DEFAULT_PROFILE_ID] ?? [],
+    }
+  }, [state.gamesByProfile])
 
   const setSfxEnabled = useCallback((enabled: boolean) => {
     setState((previous) =>
@@ -72,12 +55,12 @@ export function useSavePointStore(): UseSavePointStoreResult {
 
   const addGame = useCallback((game: Game) => {
     setState((previous) => {
-      const currentGames = previous.gamesByProfile[previous.activeProfileId] ?? []
+      const currentGames = previous.gamesByProfile[DEFAULT_PROFILE_ID] ?? []
       return {
         ...previous,
         gamesByProfile: {
           ...previous.gamesByProfile,
-          [previous.activeProfileId]: [...currentGames, game],
+          [DEFAULT_PROFILE_ID]: [...currentGames, game],
         },
       }
     })
@@ -89,11 +72,8 @@ export function useSavePointStore(): UseSavePointStoreResult {
 
   return {
     state,
-    profiles,
     activeProfile,
-    activeProfileId: state.activeProfileId,
     sfxEnabled: state.sfxEnabled,
-    setActiveProfile,
     setSfxEnabled,
     toggleSfx,
     addGame,

@@ -67,7 +67,7 @@ export function BacklogView({ profile }: BacklogViewProps) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="font-pixel text-[9px] uppercase leading-relaxed text-accent-green">
-            Backlog · {profile.name}
+            Backlog
           </p>
           <h2 className="mt-2 font-pixel text-sm leading-relaxed text-accent-yellow sm:text-base">
             Completed Games Library
