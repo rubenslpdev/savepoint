@@ -74,37 +74,41 @@
 }
 
 @theme {
-  /* 16-bit RPG palette */
-  --color-bg-main: #283c43;
-  --color-bg-content: #446668;
-  --color-bg-grid: #2e454d;
+  /* Reference palette: deep navy UI with warm gold and sage accents */
+  --color-bg-main: #121826;
+  --color-bg-content: #1e2f3f;
+  --color-bg-grid: #1b2635;
 
-  --color-surface-purple: #535262;
-  --color-surface-teal: #446668;
-  --color-surface-light: #749493;
-  --color-surface-dark: #393d43;
+  --color-surface-purple: #1e2f3f;
+  --color-surface-teal: #1e3d40;
+  --color-surface-light: #1e3d40;
+  --color-surface-dark: #453f30;
 
-  --color-logo-yellow: #ecc333;
-  --color-accent-yellow: #fec736;
-  --color-accent-green: #9edd46;
-  --color-logo-gray: #393d43;
-  --color-accent-red: #ea676d;
-  --color-accent-coral: #fc9979;
-  --color-text-main: #bac9ce;
-  --color-text-dim: #8fa6ad;
+  --color-logo-yellow: #d5ba7c;
+  --color-accent-yellow: #f2bd49;
+  --color-accent-green: #4db18b;
+  --color-logo-gray: #1e2f3f;
+  --color-accent-red: #e96a55;
+  --color-accent-coral: #d5ba7c;
+  --color-text-main: #e8e6df;
+  --color-text-dim: #838f9d;
 
-  --color-pixel-outline: #141a22;
+  --color-bronze: #937649;
+  --color-line: #2a3a4c;
+  --color-line-strong: #3a4d61;
+
+  --color-pixel-outline: #121826;
 
   /* Typography */
-  --font-pixel: "Press Start 2P", "Silkscreen", monospace;
+  --font-pixel: "Silkscreen", "Press Start 2P", monospace;
   --font-display: "Silkscreen", "Press Start 2P", monospace;
   --font-body: "JetBrains Mono", "Space Mono", monospace;
 
-  /* Hard offset shadows with a dark pixel outline */
-  --shadow-pixel-sm: 2px 2px 0 0 #141a22;
-  --shadow-pixel: 4px 4px 0 0 #141a22;
-  --shadow-pixel-lg: 6px 6px 0 0 #141a22;
-  --shadow-pixel-outline: 0 0 0 2px #141a22, 4px 4px 0 0 #141a22;
+  /* Soft elevation instead of hard pixel shadows */
+  --shadow-pixel-sm: 0 1px 2px rgba(5, 8, 14, 0.45);
+  --shadow-pixel: 0 14px 30px -18px rgba(5, 8, 14, 0.75);
+  --shadow-pixel-lg: 0 24px 50px -24px rgba(5, 8, 14, 0.85);
+  --shadow-pixel-outline: 0 0 0 1px var(--color-line), 0 14px 30px -18px rgba(5, 8, 14, 0.75);
 
   /* Stepped 16-bit animations */
   --animate-pixel-bob: pixel-bob 0.9s steps(4) infinite;
@@ -166,9 +170,10 @@
 @utility bg-pixel-grid {
   background-color: var(--color-bg-main);
   background-image:
-    linear-gradient(to right, var(--color-bg-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-bg-grid) 1px, transparent 1px);
-  background-size: 90px 90px;
+    linear-gradient(to right, rgba(42, 58, 76, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 58, 76, 0.45) 1px, transparent 1px);
+  background-size: 88px 88px;
+  background-position: center top;
 }
 
 @utility pixel-press {
@@ -220,7 +225,7 @@
   input,
   select,
   textarea {
-    border-radius: 0;
+    border-radius: 0.5rem;
   }
 
   ::selection {

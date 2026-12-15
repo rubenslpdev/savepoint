@@ -31,9 +31,9 @@ const BADGE_ICONS: Record<
 }
 
 const RARITY_TONES: Record<BadgeRarity, string> = {
-  bronze: 'bg-accent-coral text-pixel-outline',
-  silver: 'bg-surface-light text-pixel-outline',
-  gold: 'bg-accent-yellow text-pixel-outline',
+  bronze: 'border-bronze/40 bg-bronze/20 text-logo-yellow',
+  silver: 'border-line-strong bg-text-dim/15 text-text-main',
+  gold: 'border-accent-yellow/40 bg-accent-yellow/15 text-accent-yellow',
 }
 
 export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
@@ -43,10 +43,10 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
     <PixelCard variant="purple" padding="md" className="sm:p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-pixel text-[10px] uppercase leading-relaxed text-accent-yellow sm:text-xs">
+          <h2 className="font-pixel text-[10px] uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-xs">
             Achievements
           </h2>
-          <p className="mt-1.5 font-body text-[10px] leading-relaxed text-text-main/75">
+          <p className="mt-1.5 font-body text-[10px] leading-relaxed text-text-dim">
             Hover or focus a badge to see its unlock requirement
           </p>
         </div>
@@ -67,27 +67,41 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
               tabIndex={0}
               title={badge.requirement}
               aria-label={`${badge.name}: ${statusLabel}. ${badge.requirement}. ${badge.progressText}`}
-              className="group relative list-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow focus-visible:[&>div:first-child]:border-accent-yellow"
+              className="group relative list-none rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow"
             >
               <div
                 className={[
-                  'flex h-full flex-col border-2 border-pixel-outline bg-bg-main p-3 shadow-pixel-sm',
+                  'flex h-full flex-col rounded-xl border p-3 transition-colors',
                   badge.unlocked
-                    ? ''
-                    : 'opacity-60 grayscale transition-opacity group-hover:opacity-85 group-focus-within:opacity-85',
+                    ? 'border-accent-green/55 bg-accent-green/[0.06]'
+                    : 'border-line bg-bg-main/70',
                 ].join(' ')}
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center border-2 border-pixel-outline shadow-pixel-sm ${RARITY_TONES[badge.rarity]}`}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${RARITY_TONES[badge.rarity]}`}
                   >
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <div className="min-w-0">
-                    <p className="font-pixel text-[8px] uppercase leading-relaxed text-accent-yellow">
-                      {badge.name}
-                    </p>
-                    <p className="mt-1 font-body text-[10px] leading-relaxed text-text-main/80">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <p
+                        className={[
+                          'font-pixel text-[8px] uppercase leading-relaxed tracking-wide',
+                          badge.unlocked
+                            ? 'text-logo-yellow'
+                            : 'text-text-dim',
+                        ].join(' ')}
+                      >
+                        {badge.name}
+                      </p>
+                      {badge.unlocked ? (
+                        <span className="shrink-0 rounded-full border border-accent-green/40 px-1.5 py-0.5 font-pixel text-[7px] uppercase leading-none text-accent-green">
+                          Unlocked
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-1 font-body text-[10px] leading-relaxed text-text-dim">
                       {badge.description}
                     </p>
                   </div>
@@ -104,10 +118,10 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
                     </span>
                     <span className="text-text-dim">{badge.progressText}</span>
                   </div>
-                  <div className="mt-1.5 h-2 w-full border-2 border-pixel-outline bg-surface-dark">
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-bg-main">
                     <div
-                      className={`h-full ${
-                        badge.unlocked ? 'bg-accent-green' : 'bg-surface-light'
+                      className={`h-full rounded-full ${
+                        badge.unlocked ? 'bg-accent-green' : 'bg-bronze'
                       }`}
                       style={{ width: `${percent}%` }}
                     />
@@ -117,9 +131,9 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
 
               <div
                 role="tooltip"
-                className="pointer-events-none absolute left-0 right-0 top-full z-30 mt-2 hidden border-2 border-pixel-outline bg-bg-main p-2 font-body text-[10px] leading-relaxed text-text-main shadow-pixel-sm group-hover:block group-focus-within:block"
+                className="pointer-events-none absolute left-0 right-0 top-full z-30 mt-2 hidden rounded-lg border border-line bg-bg-main p-2 font-body text-[10px] leading-relaxed text-text-main shadow-pixel group-hover:block group-focus-within:block"
               >
-                <span className="block font-pixel text-[7px] uppercase leading-relaxed text-accent-yellow">
+                <span className="block font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-accent-yellow">
                   Requirement
                 </span>
                 <span className="mt-1 block">{badge.requirement}</span>

@@ -1,9 +1,4 @@
-import {
-  Check,
-  Heart,
-  Search,
-  Trophy,
-} from 'pixelarticons/react'
+import { Heart, Search, Trophy } from 'pixelarticons/react'
 import {
   useEffect,
   useMemo,
@@ -42,10 +37,10 @@ const FORM_ID = 'add-game-form'
 const CARTRIDGE_LOAD_MS = 600
 
 const CONTROL_CLASSES =
-  'w-full rounded-none border-2 border-pixel-outline bg-bg-main px-3 py-2.5 font-body text-xs text-text-main shadow-pixel-sm placeholder:text-text-dim/70 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow disabled:cursor-wait disabled:opacity-60'
+  'w-full rounded-lg border border-line bg-bg-main px-3 py-2.5 font-body text-xs text-text-main placeholder:text-text-dim/70 focus-visible:border-accent-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow disabled:cursor-wait disabled:opacity-60'
 
 const LABEL_CLASSES =
-  'mb-1.5 block font-pixel text-[8px] uppercase leading-none text-text-dim'
+  'mb-1.5 block font-pixel text-[8px] uppercase leading-none tracking-wide text-text-dim'
 
 function getTodayIsoDate(): string {
   const now = new Date()
@@ -283,13 +278,13 @@ export function AddGameModal({
         {showMatches ? (
           <ul
             aria-label="Cartridge search results"
-            className="border-2 border-pixel-outline bg-bg-main shadow-pixel-sm"
+            className="overflow-hidden rounded-lg border border-line bg-bg-main"
           >
             {matches.length > 0 ? (
               matches.map((entry) => (
                 <li
                   key={entry.id}
-                  className="border-b-2 border-pixel-outline last:border-b-0"
+                  className="border-b border-line last:border-b-0"
                 >
                   <button
                     type="button"
@@ -326,7 +321,7 @@ export function AddGameModal({
 
         <div
           aria-live="polite"
-          className="border-2 border-pixel-outline bg-bg-main p-3 shadow-pixel-sm"
+          className="rounded-lg border border-line bg-bg-main/60 p-3"
         >
           {loading ? (
             <div className="flex items-center gap-3 py-5">
@@ -334,13 +329,13 @@ export function AddGameModal({
                 aria-hidden="true"
                 className="flex items-center gap-1.5"
               >
-                <span className="animate-pixel-blink inline-block h-3 w-3 bg-accent-yellow" />
+                <span className="animate-pixel-blink inline-block h-3 w-3 rounded-sm bg-accent-yellow" />
                 <span
-                  className="animate-pixel-blink inline-block h-3 w-3 bg-accent-green"
+                  className="animate-pixel-blink inline-block h-3 w-3 rounded-sm bg-accent-green"
                   style={{ animationDelay: '160ms' }}
                 />
                 <span
-                  className="animate-pixel-blink inline-block h-3 w-3 bg-accent-coral"
+                  className="animate-pixel-blink inline-block h-3 w-3 rounded-sm bg-accent-coral"
                   style={{ animationDelay: '320ms' }}
                 />
               </span>
@@ -350,7 +345,7 @@ export function AddGameModal({
             </div>
           ) : metadata ? (
             <div className="flex gap-3">
-              <div className="aspect-[2/3] w-20 shrink-0 overflow-hidden border-2 border-pixel-outline bg-surface-dark shadow-pixel-sm sm:w-24">
+              <div className="aspect-[2/3] w-20 shrink-0 overflow-hidden rounded-md border border-line bg-surface-dark sm:w-24">
                 <img
                   src={metadata.coverUrl}
                   alt={`${metadata.title} cover art`}
@@ -479,17 +474,17 @@ export function AddGameModal({
                   }}
                   disabled={loading}
                   className={[
-                    'pixel-press flex h-10 w-10 cursor-pointer items-center justify-center rounded-none border-2 border-pixel-outline shadow-pixel-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:opacity-60',
+                    'flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-wait disabled:opacity-60',
                     isSelected
-                      ? 'bg-accent-yellow text-pixel-outline'
-                      : 'bg-bg-main hover:bg-bg-content',
+                      ? 'border-accent-yellow bg-accent-yellow/15'
+                      : 'border-line bg-bg-main hover:border-line-strong',
                   ].join(' ')}
                 >
                   <Heart
                     aria-hidden="true"
                     className={[
                       'h-5 w-5',
-                      value <= rating ? 'text-accent-red' : 'text-pixel-outline/50',
+                      value <= rating ? 'text-accent-red' : 'text-line-strong',
                     ].join(' ')}
                   />
                 </button>
@@ -512,16 +507,29 @@ export function AddGameModal({
               setCompleted100Percent((previous) => !previous)
             }}
             className={[
-              'pixel-press inline-flex cursor-pointer items-center gap-2 rounded-none border-2 border-pixel-outline px-3 py-2 font-pixel text-[8px] uppercase leading-none tracking-wide shadow-pixel-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:opacity-60 sm:text-[9px]',
+              'inline-flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 font-pixel text-[8px] uppercase leading-none tracking-wide transition-colors disabled:cursor-wait disabled:opacity-60 sm:text-[9px]',
               completed100Percent
-                ? 'bg-accent-yellow text-pixel-outline'
-                : 'bg-surface-purple text-text-main hover:bg-surface-light hover:text-pixel-outline',
+                ? 'border-accent-yellow/60 bg-accent-yellow/10 text-text-main'
+                : 'border-line bg-bg-main text-text-dim hover:text-text-main',
             ].join(' ')}
           >
-            <span className="flex h-4 w-4 shrink-0 items-center justify-center border-2 border-pixel-outline bg-bg-main text-accent-green">
-              {completed100Percent ? (
-                <Check className="h-3 w-3" aria-hidden="true" />
-              ) : null}
+            <span
+              aria-hidden="true"
+              className={[
+                'relative h-4 w-7 shrink-0 rounded-full border transition-colors',
+                completed100Percent
+                  ? 'border-accent-yellow/60 bg-accent-yellow/30'
+                  : 'border-line bg-surface-dark',
+              ].join(' ')}
+            >
+              <span
+                className={[
+                  'absolute top-0.5 h-2.5 w-2.5 rounded-full transition-all duration-150',
+                  completed100Percent
+                    ? 'left-3.5 bg-accent-yellow'
+                    : 'left-0.5 bg-text-dim',
+                ].join(' ')}
+              />
             </span>
             <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />
             100% / Achievement

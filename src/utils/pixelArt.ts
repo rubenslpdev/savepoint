@@ -1,7 +1,7 @@
 import type { SyntheticEvent } from 'react'
 
-const OUTLINE = '#141a22'
-const TEXT_MAIN = '#bac9ce'
+const OUTLINE = '#121826'
+const TEXT_MAIN = '#e8e6df'
 
 interface CoverPalette {
   sky: string
@@ -14,44 +14,44 @@ interface CoverPalette {
 
 const COVER_PALETTES: readonly CoverPalette[] = [
   {
-    sky: '#283c43',
-    far: '#446668',
-    near: '#535262',
-    accent: '#fec736',
-    highlight: '#9edd46',
-    plate: '#446668',
+    sky: '#121826',
+    far: '#1e3d40',
+    near: '#1e2f3f',
+    accent: '#f2bd49',
+    highlight: '#4db18b',
+    plate: '#1e2f3f',
   },
   {
-    sky: '#2b2b3f',
-    far: '#535262',
-    near: '#393d43',
-    accent: '#fc9979',
-    highlight: '#fec736',
-    plate: '#535262',
+    sky: '#1e2f3f',
+    far: '#453f30',
+    near: '#121826',
+    accent: '#e96a55',
+    highlight: '#d5ba7c',
+    plate: '#453f30',
   },
   {
-    sky: '#1f343b',
-    far: '#446668',
-    near: '#2e454d',
-    accent: '#9edd46',
-    highlight: '#bac9ce',
-    plate: '#283c43',
+    sky: '#121826',
+    far: '#1e3d40',
+    near: '#1e2f3f',
+    accent: '#4db18b',
+    highlight: '#d5ba7c',
+    plate: '#1e3d40',
   },
   {
-    sky: '#3a2f45',
-    far: '#535262',
-    near: '#283c43',
-    accent: '#fec736',
-    highlight: '#fc9979',
-    plate: '#393d43',
+    sky: '#1e2f3f',
+    far: '#453f30',
+    near: '#121826',
+    accent: '#d5ba7c',
+    highlight: '#f2bd49',
+    plate: '#453f30',
   },
   {
-    sky: '#243b42',
-    far: '#749493',
-    near: '#446668',
-    accent: '#ea676d',
-    highlight: '#fec736',
-    plate: '#446668',
+    sky: '#121826',
+    far: '#1e3d40',
+    near: '#1e2f3f',
+    accent: '#e96a55',
+    highlight: '#f2bd49',
+    plate: '#1e2f3f',
   },
 ]
 
@@ -65,32 +65,32 @@ interface AvatarPalette {
 
 const AVATAR_PALETTES: readonly AvatarPalette[] = [
   {
-    background: '#446668',
-    skin: '#fc9979',
-    hair: '#393d43',
-    shirt: '#fec736',
-    accent: '#9edd46',
+    background: '#1e3d40',
+    skin: '#d5ba7c',
+    hair: '#453f30',
+    shirt: '#1e2f3f',
+    accent: '#f2bd49',
   },
   {
-    background: '#535262',
-    skin: '#f2b58f',
-    hair: '#ecc333',
-    shirt: '#ea676d',
-    accent: '#bac9ce',
+    background: '#1e2f3f',
+    skin: '#e8c9a0',
+    hair: '#937649',
+    shirt: '#453f30',
+    accent: '#4db18b',
   },
   {
-    background: '#2e454d',
-    skin: '#d9936c',
-    hair: '#141a22',
-    shirt: '#9edd46',
-    accent: '#fc9979',
+    background: '#453f30',
+    skin: '#c99a6b',
+    hair: '#121826',
+    shirt: '#1e3d40',
+    accent: '#e96a55',
   },
   {
-    background: '#446668',
-    skin: '#f6c6a4',
-    hair: '#ea676d',
-    shirt: '#749493',
-    accent: '#fec736',
+    background: '#1e2f3f',
+    skin: '#e0b58c',
+    hair: '#d5ba7c',
+    shirt: '#1e3d40',
+    accent: '#f2bd49',
   },
 ]
 
@@ -208,45 +208,49 @@ export function getCoverFallbackHandler(
   }
 }
 
-/** Deterministic 16x16 pixel-art avatar returned as an SVG data URI. */
+/** Deterministic medieval RPG portrait returned as an SVG data URI. */
 export function getPlayerAvatarDataUri(seed: string): string {
   const hash = hashString(seed)
   const palette = AVATAR_PALETTES[hash % AVATAR_PALETTES.length]
   const hasHeadband = (hash & 1) === 0
   const hasShades = (hash & 2) === 0
 
-  const forehead = hasHeadband
-    ? `<rect x="4" y="5" width="8" height="1" fill="${palette.accent}"/>`
+  const headband = hasHeadband
+    ? `<rect x="5" y="6" width="10" height="1" fill="${palette.accent}"/>`
     : ''
   const eyes = hasShades
-    ? `<rect x="4" y="6" width="8" height="1" fill="${OUTLINE}"/>`
+    ? `<rect x="8" y="9" width="4" height="1" fill="${OUTLINE}"/>`
     : [
-        `<rect x="6" y="6" width="1" height="1" fill="${OUTLINE}"/>`,
-        `<rect x="9" y="6" width="1" height="1" fill="${OUTLINE}"/>`,
+        `<rect x="8" y="9" width="1" height="2" fill="${OUTLINE}"/>`,
+        `<rect x="11" y="9" width="1" height="2" fill="${OUTLINE}"/>`,
       ].join('')
 
   const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">`,
-    `<rect width="16" height="16" fill="${OUTLINE}"/>`,
-    `<rect x="1" y="1" width="14" height="14" fill="${palette.background}"/>`,
-    `<rect x="2" y="11" width="2" height="2" fill="${palette.accent}"/>`,
-    `<rect x="12" y="11" width="2" height="2" fill="${palette.accent}"/>`,
-    `<rect x="5" y="2" width="6" height="1" fill="${palette.hair}"/>`,
-    `<rect x="4" y="3" width="8" height="2" fill="${palette.hair}"/>`,
-    `<rect x="4" y="5" width="8" height="1" fill="${palette.hair}"/>`,
-    `${forehead}`,
-    `<rect x="5" y="5" width="6" height="4" fill="${palette.skin}"/>`,
-    `<rect x="4" y="6" width="1" height="3" fill="${palette.hair}"/>`,
-    `<rect x="11" y="6" width="1" height="3" fill="${palette.hair}"/>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges">`,
+    `<rect width="20" height="20" fill="${OUTLINE}"/>`,
+    `<rect x="1" y="1" width="18" height="18" fill="${palette.background}"/>`,
+    `<rect x="2" y="2" width="2" height="2" fill="${palette.accent}"/>`,
+    `<rect x="16" y="2" width="2" height="2" fill="${palette.accent}"/>`,
+    `<rect x="6" y="3" width="8" height="1" fill="${palette.hair}"/>`,
+    `<rect x="5" y="4" width="10" height="2" fill="${palette.hair}"/>`,
+    `<rect x="4" y="6" width="1" height="5" fill="${palette.hair}"/>`,
+    `<rect x="15" y="6" width="1" height="5" fill="${palette.hair}"/>`,
+    `<rect x="6" y="6" width="8" height="1" fill="${palette.hair}"/>`,
+    `${headband}`,
+    `<rect x="6" y="7" width="8" height="6" fill="${palette.skin}"/>`,
+    `<rect x="5" y="8" width="1" height="3" fill="${palette.skin}"/>`,
+    `<rect x="14" y="8" width="1" height="3" fill="${palette.skin}"/>`,
     `${eyes}`,
-    `<rect x="7" y="8" width="2" height="1" fill="${palette.hair}"/>`,
-    `<rect x="4" y="10" width="8" height="4" fill="${palette.shirt}"/>`,
-    `<rect x="3" y="10" width="1" height="3" fill="${palette.shirt}"/>`,
-    `<rect x="12" y="10" width="1" height="3" fill="${palette.shirt}"/>`,
-    `<rect x="7" y="11" width="2" height="2" fill="${palette.accent}"/>`,
-    `<rect x="5" y="13" width="2" height="1" fill="${palette.skin}"/>`,
+    `<rect x="9" y="11" width="2" height="1" fill="${palette.hair}"/>`,
     `<rect x="9" y="13" width="2" height="1" fill="${palette.skin}"/>`,
-    `<rect x="5" y="14" width="6" height="1" fill="${OUTLINE}"/>`,
+    `<rect x="3" y="14" width="14" height="4" fill="${palette.shirt}"/>`,
+    `<rect x="2" y="14" width="2" height="2" fill="${palette.accent}"/>`,
+    `<rect x="16" y="14" width="2" height="2" fill="${palette.accent}"/>`,
+    `<rect x="4" y="15" width="12" height="1" fill="${OUTLINE}"/>`,
+    `<rect x="9" y="15" width="2" height="2" fill="${palette.accent}"/>`,
+    `<rect x="6" y="17" width="8" height="1" fill="${OUTLINE}"/>`,
+    `<rect x="3" y="18" width="14" height="1" fill="${OUTLINE}"/>`,
+    `<rect x="8" y="4" width="4" height="1" fill="${palette.accent}" opacity="0.55"/>`,
     `</svg>`,
   ].join('')
 

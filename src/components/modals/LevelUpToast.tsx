@@ -20,12 +20,12 @@ export interface LevelUpToastProps {
 }
 
 const CONFETTI_COLORS = [
-  '#fec736',
-  '#9edd46',
-  '#ea676d',
-  '#fc9979',
-  '#749493',
-  '#ecc333',
+  '#f2bd49',
+  '#4db18b',
+  '#e96a55',
+  '#d5ba7c',
+  '#937649',
+  '#838f9d',
 ]
 
 const CONFETTI_PIECES = Array.from({ length: 44 }, (_, index) => {
@@ -113,7 +113,7 @@ export function LevelUpToast({
                       width: piece.width,
                       height: piece.height,
                       backgroundColor: piece.color,
-                      border: '1px solid #141a22',
+                      border: '1px solid #121826',
                     }}
                     initial={{
                       y: '-15vh',
@@ -143,7 +143,7 @@ export function LevelUpToast({
               role="dialog"
               aria-modal="true"
               aria-labelledby="level-up-title"
-              className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain border-4 border-pixel-outline bg-surface-purple p-5 text-center shadow-pixel-lg sm:p-7"
+              className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface-purple p-5 text-center shadow-pixel-lg sm:p-7"
               initial={{ opacity: 0, scale: 0.82, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 10 }}
@@ -158,7 +158,7 @@ export function LevelUpToast({
               >
                 LEVEL UP!
               </h2>
-              <div className="mt-4 border-2 border-pixel-outline bg-bg-main px-3 py-3 shadow-pixel-sm">
+              <div className="mt-4 rounded-lg border border-line bg-bg-main px-3 py-3">
                 <p className="font-pixel text-[10px] uppercase leading-relaxed text-text-main sm:text-xs">
                   LVL {notification.previousLevel} → LVL {notification.newLevel}
                 </p>
@@ -166,7 +166,7 @@ export function LevelUpToast({
                   {notification.newRankTitle}
                 </p>
               </div>
-              <div className="mt-4 flex items-center justify-center gap-2 border-2 border-pixel-outline bg-bg-content px-3 py-3 font-body text-xs text-text-main">
+              <div className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-line bg-bg-content px-3 py-3 font-body text-xs text-text-main">
                 <Gamepad className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words text-left">
                   {notification.gameTitle}
@@ -193,14 +193,14 @@ export function LevelUpToast({
             key={`xp-toast-${notification.id}`}
             role="status"
             aria-live="polite"
-            className="fixed bottom-4 right-4 z-[70] w-[calc(100%-2rem)] max-w-sm border-4 border-pixel-outline bg-bg-main p-3 shadow-pixel-lg sm:bottom-6 sm:right-6"
+            className="fixed bottom-4 right-4 z-[70] w-[calc(100%-2rem)] max-w-sm rounded-xl border border-line bg-bg-main p-3 shadow-pixel-lg sm:bottom-6 sm:right-6"
             initial={{ opacity: 0, x: 28, y: 12 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             exit={{ opacity: 0, x: 28, y: 12 }}
             transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
           >
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-pixel-outline bg-accent-yellow text-pixel-outline shadow-pixel-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent-yellow/40 bg-accent-yellow/15 text-accent-yellow">
                 <Sparkles className="h-6 w-6" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
@@ -224,7 +224,7 @@ export function LevelUpToast({
                   onDismiss()
                 }}
                 aria-label="Dismiss XP notification"
-                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center border-2 border-pixel-outline bg-surface-purple text-text-main shadow-pixel-sm hover:bg-accent-coral hover:text-pixel-outline active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line bg-surface-purple text-text-main hover:bg-accent-red hover:text-pixel-outline"
               >
                 <Close className="h-4 w-4" aria-hidden="true" />
               </button>

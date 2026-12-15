@@ -42,7 +42,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
         <div className="flex flex-col gap-5">
           <div className="grid gap-5 sm:grid-cols-[160px_minmax(0,1fr)] md:grid-cols-[190px_minmax(0,1fr)]">
             <div>
-              <div className="mx-auto aspect-[2/3] w-full max-w-[200px] overflow-hidden border-4 border-pixel-outline bg-bg-main shadow-pixel sm:mx-0">
+              <div className="mx-auto aspect-[2/3] w-full max-w-[200px] overflow-hidden rounded-lg border border-line bg-bg-main shadow-pixel sm:mx-0">
                 <img
                   src={game.coverUrl}
                   alt={`${game.title} cover art`}
@@ -64,7 +64,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
             </div>
 
             <div className="flex min-w-0 flex-col gap-4">
-              <div className="flex flex-wrap items-center gap-3 border-b-2 border-pixel-outline pb-3">
+              <div className="flex flex-wrap items-center gap-3 border-b border-line pb-3">
                 <PixelHeartRating rating={game.rating} size="md" />
                 <span className="font-body text-xs text-text-dim">
                   Completed {formatCompletionDate(game.completionDate)}
@@ -72,32 +72,32 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
               </div>
 
               <dl className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-                <div className="border-2 border-pixel-outline bg-bg-main p-2.5 shadow-pixel-sm">
-                  <dt className="font-pixel text-[7px] uppercase leading-relaxed text-text-dim">
+                <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
+                  <dt className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
                     Release Year
                   </dt>
                   <dd className="mt-1.5 font-pixel text-[10px] text-accent-yellow">
                     {game.releaseYear}
                   </dd>
                 </div>
-                <div className="border-2 border-pixel-outline bg-bg-main p-2.5 shadow-pixel-sm">
-                  <dt className="font-pixel text-[7px] uppercase leading-relaxed text-text-dim">
+                <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
+                  <dt className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
                     Developer
                   </dt>
                   <dd className="mt-1.5 break-words font-body text-xs font-bold text-text-main">
                     {game.developer}
                   </dd>
                 </div>
-                <div className="border-2 border-pixel-outline bg-bg-main p-2.5 shadow-pixel-sm">
-                  <dt className="font-pixel text-[7px] uppercase leading-relaxed text-text-dim">
+                <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
+                  <dt className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
                     Hours Played
                   </dt>
                   <dd className="mt-1.5 font-pixel text-[10px] text-accent-green">
                     {game.hoursPlayed}h
                   </dd>
                 </div>
-                <div className="border-2 border-pixel-outline bg-bg-main p-2.5 shadow-pixel-sm">
-                  <dt className="font-pixel text-[7px] uppercase leading-relaxed text-text-dim">
+                <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
+                  <dt className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
                     Completed On
                   </dt>
                   <dd className="mt-1.5 font-body text-xs font-bold text-text-main">
@@ -107,7 +107,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
               </dl>
 
               <div>
-                <p className="font-pixel text-[7px] uppercase leading-relaxed text-text-dim">
+                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
                   Genres
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -120,10 +120,10 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
               </div>
 
               <div>
-                <p className="font-pixel text-[7px] uppercase leading-relaxed text-text-dim">
+                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
                   Personal Notes / Review
                 </p>
-                <blockquote className="mt-2 border-l-4 border-accent-yellow bg-bg-main p-3 font-body text-xs italic leading-relaxed text-text-main/90">
+                <blockquote className="mt-2 rounded-r-lg border-l-2 border-accent-yellow bg-bg-main/60 p-3 font-body text-xs italic leading-relaxed text-text-main/90">
                   {game.review?.trim()
                     ? game.review
                     : 'No personal notes recorded for this run.'}
@@ -134,14 +134,14 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
 
           <section
             aria-label="XP earned breakdown"
-            className="border-t-2 border-pixel-outline pt-4"
+            className="border-t border-line pt-4"
           >
-            <h3 className="font-pixel text-[10px] uppercase leading-relaxed text-accent-yellow sm:text-xs">
+            <h3 className="font-pixel text-[10px] uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-xs">
               XP Earned Breakdown
             </h3>
             <div className="mt-3 grid gap-2 sm:grid-cols-3">
-              <div className="border-2 border-pixel-outline bg-bg-main p-3 shadow-pixel-sm">
-                <p className="font-pixel text-[7px] uppercase leading-relaxed text-text-dim">
+              <div className="rounded-lg border border-line bg-bg-main/60 p-3">
+                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
                   Base XP
                 </p>
                 <p className="mt-1.5 font-pixel text-xs text-accent-green">
@@ -151,8 +151,8 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                   Game completed
                 </p>
               </div>
-              <div className="border-2 border-pixel-outline bg-bg-main p-3 shadow-pixel-sm">
-                <p className="font-pixel text-[7px] uppercase leading-relaxed text-text-dim">
+              <div className="rounded-lg border border-line bg-bg-main/60 p-3">
+                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
                   Hours Bonus
                 </p>
                 <p className="mt-1.5 font-pixel text-xs text-accent-yellow">
@@ -162,8 +162,8 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
                   {Math.floor(Math.max(0, game.hoursPlayed))}h × 10 XP
                 </p>
               </div>
-              <div className="border-2 border-pixel-outline bg-bg-main p-3 shadow-pixel-sm">
-                <p className="font-pixel text-[7px] uppercase leading-relaxed text-text-dim">
+              <div className="rounded-lg border border-line bg-bg-main/60 p-3">
+                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
                   100% Bonus
                 </p>
                 <p
@@ -184,7 +184,7 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-2 border-pixel-outline bg-bg-main px-3 py-2.5 shadow-pixel-sm">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-bg-main/60 px-3 py-2.5">
               <span className="font-pixel text-[9px] uppercase leading-none text-text-main">
                 Total XP Earned
               </span>

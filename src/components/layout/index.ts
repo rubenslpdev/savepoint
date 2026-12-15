@@ -1,6 +1,4 @@
 export { Footer } from './Footer'
 export type { FooterProps } from './Footer'
-export { NavBar } from './NavBar'
-export type { NavBarProps } from './NavBar'
 export { TopBar } from './TopBar'
 export type { TopBarProps } from './TopBar'

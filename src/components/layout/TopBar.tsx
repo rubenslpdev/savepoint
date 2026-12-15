@@ -1,17 +1,27 @@
-import { Plus } from 'pixelarticons/react'
-import logo from '../../assets/imgs/logo.png'
+import { Gamepad, Home, Plus, Save } from 'pixelarticons/react'
+import type { AppView } from '../../types/game'
 import { playClick } from '../../utils/sound'
-import { PixelButton } from '../ui'
+import { PixelButton, SegmentedControl } from '../ui'
 
 export interface TopBarProps {
-  onDashboard: () => void
+  activeView: AppView
+  onViewChange: (view: AppView) => void
   onNewGame: () => void
 }
 
-export function TopBar({ onDashboard, onNewGame }: TopBarProps) {
-  const handleLogoClick = () => {
+const VIEW_OPTIONS = [
+  { value: 'dashboard', label: 'Dashboard', icon: Home },
+  { value: 'backlog', label: 'Backlog', icon: Gamepad },
+] as const
+
+export function TopBar({
+  activeView,
+  onViewChange,
+  onNewGame,
+}: TopBarProps) {
+  const handleViewChange = (view: AppView) => {
     playClick()
-    onDashboard()
+    onViewChange(view)
   }
 
   const handleNewGame = () => {
@@ -20,33 +30,39 @@ export function TopBar({ onDashboard, onNewGame }: TopBarProps) {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-surface-purple">
-      <div className="relative mx-auto flex max-w-7xl items-center justify-center px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg-main/95 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <button
           type="button"
-          onClick={handleLogoClick}
+          onClick={() => handleViewChange('dashboard')}
           aria-label="Save Point — go to Dashboard"
-          className="shrink-0 cursor-pointer rounded-none"
+          className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg"
         >
-          <img
-            src={logo}
-            alt="Save Point"
-            className="pixelated h-auto w-28 sm:w-56 lg:w-64"
+          <span className="font-pixel text-sm uppercase leading-none tracking-[0.08em] text-accent-yellow sm:text-lg">
+            Save
+          </span>
+          <Save
+            className="h-5 w-5 shrink-0 text-text-dim sm:h-6 sm:w-6"
+            aria-hidden="true"
           />
+          <span className="hidden font-pixel text-sm uppercase leading-none tracking-[0.08em] text-logo-yellow sm:inline sm:text-lg">
+            Point
+          </span>
         </button>
 
-        <div className="absolute right-4 top-1/2 -translate-y-1/2 sm:right-6 lg:right-8">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <SegmentedControl
+            options={VIEW_OPTIONS}
+            value={activeView}
+            onChange={handleViewChange}
+            ariaLabel="Main views"
+            size="md"
+            className="max-sm:[&_button]:px-2"
+          />
+
           <PixelButton variant="primary" size="sm" onClick={handleNewGame}>
-            <Plus
-              className="hidden h-4 w-4 shrink-0 sm:block"
-              aria-hidden="true"
-            />
-            <span>
-              <span className="sm:hidden" aria-hidden="true">
-                +{' '}
-              </span>
-              New Game
-            </span>
+            <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">New Game</span>
           </PixelButton>
         </div>
       </div>

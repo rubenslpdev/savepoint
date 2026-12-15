@@ -17,18 +17,18 @@ export interface PixelBadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const VARIANT_CLASSES: Record<PixelBadgeVariant, string> = {
-  yellow: 'bg-accent-yellow text-pixel-outline',
-  green: 'bg-accent-green text-pixel-outline',
-  red: 'bg-accent-red text-pixel-outline',
-  coral: 'bg-accent-coral text-pixel-outline',
-  teal: 'bg-surface-light text-pixel-outline',
-  purple: 'bg-surface-purple text-text-main',
-  gray: 'bg-surface-dark text-text-main',
+  yellow: 'border-accent-yellow/40 bg-accent-yellow/15 text-accent-yellow',
+  green: 'border-accent-green/40 bg-accent-green/15 text-accent-green',
+  red: 'border-accent-red/40 bg-accent-red/15 text-accent-red',
+  coral: 'border-accent-coral/40 bg-accent-coral/15 text-accent-coral',
+  teal: 'border-accent-green/30 bg-surface-teal text-accent-green',
+  purple: 'border-line bg-bg-main text-text-main',
+  gray: 'border-bronze/40 bg-surface-dark text-logo-yellow',
 }
 
 const SIZE_CLASSES = {
-  sm: 'px-1.5 py-1 text-[8px]',
-  md: 'px-2 py-1.5 text-[9px]',
+  sm: 'px-2 py-1 text-[7px]',
+  md: 'px-2.5 py-1.5 text-[8px]',
 }
 
 export function PixelBadge({
@@ -40,7 +40,7 @@ export function PixelBadge({
   ...props
 }: PixelBadgeProps) {
   const classes = [
-    'inline-flex items-center gap-1 rounded-none border-2 border-pixel-outline font-pixel uppercase leading-none tracking-wide shadow-pixel-sm',
+    'inline-flex items-center gap-1 rounded-full border font-pixel uppercase leading-none tracking-wide',
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     locked ? 'opacity-50 grayscale' : '',

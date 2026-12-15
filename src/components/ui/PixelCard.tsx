@@ -12,8 +12,8 @@ export interface PixelCardProps extends HTMLAttributes<HTMLDivElement> {
 
 const VARIANT_CLASSES: Record<PixelCardVariant, string> = {
   purple: 'bg-surface-purple text-text-main',
-  teal: 'bg-surface-teal text-text-main',
-  light: 'bg-surface-light text-pixel-outline',
+  teal: 'bg-surface-purple text-text-main',
+  light: 'bg-surface-light text-text-main',
   dark: 'bg-bg-main text-text-main',
 }
 
@@ -33,7 +33,7 @@ export function PixelCard({
   ...props
 }: PixelCardProps) {
   const classes = [
-    'rounded-none border-4 border-pixel-outline shadow-pixel',
+    'rounded-2xl border border-line shadow-pixel',
     VARIANT_CLASSES[variant],
     PADDING_CLASSES[padding],
     animated ? 'animate-pixel-pop' : '',

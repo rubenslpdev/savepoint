@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useState } from 'react'
 import { BacklogView } from './components/backlog'
 import { DashboardView } from './components/dashboard'
-import { Footer, NavBar, TopBar } from './components/layout'
+import { Footer, TopBar } from './components/layout'
 import {
   AddGameModal,
   LevelUpToast,
@@ -69,15 +69,14 @@ function App() {
   return (
     <div className="flex min-h-screen flex-col bg-pixel-grid text-text-main">
       <TopBar
-        onDashboard={() => setActiveView('dashboard')}
+        activeView={activeView}
+        onViewChange={setActiveView}
         onNewGame={() => {
           setNotification(null)
           setNewGameSession((session) => session + 1)
           setNewGameOpen(true)
         }}
       />
-
-      <NavBar activeView={activeView} onViewChange={setActiveView} />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <h1 className="sr-only">Save Point — 16-bit game completion tracker</h1>

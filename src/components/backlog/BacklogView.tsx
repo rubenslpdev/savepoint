@@ -66,13 +66,13 @@ export function BacklogView({ profile }: BacklogViewProps) {
     <div className="flex flex-col gap-5 sm:gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-pixel text-[9px] uppercase leading-relaxed text-accent-green">
+          <p className="font-pixel text-[9px] uppercase leading-relaxed tracking-[0.16em] text-accent-green">
             Backlog
           </p>
-          <h2 className="mt-2 font-pixel text-sm leading-relaxed text-accent-yellow sm:text-base">
+          <h2 className="mt-2 font-pixel text-base leading-relaxed tracking-wide text-accent-yellow sm:text-lg">
             Completed Games Library
           </h2>
-          <p className="mt-2 max-w-2xl font-body text-xs leading-relaxed text-text-main/80">
+          <p className="mt-2 max-w-2xl font-body text-xs leading-relaxed text-text-dim">
             {profile.tagline}
           </p>
         </div>
@@ -101,7 +101,7 @@ export function BacklogView({ profile }: BacklogViewProps) {
           padding="lg"
           className="flex flex-col items-center gap-4 py-10 text-center"
         >
-          <p className="font-pixel text-sm uppercase leading-relaxed text-accent-yellow sm:text-base">
+          <p className="font-pixel text-base uppercase leading-relaxed text-accent-yellow sm:text-lg">
             {profile.games.length === 0
               ? 'No Completed Games Yet'
               : 'No Games Match Your Filters'}

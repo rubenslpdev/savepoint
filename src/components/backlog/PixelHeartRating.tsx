@@ -25,7 +25,7 @@ export function PixelHeartRating({
           className={[
             iconSize,
             'shrink-0',
-            value <= rating ? 'text-accent-red' : 'text-pixel-outline/50',
+            value <= rating ? 'text-accent-red' : 'text-line-strong',
           ].join(' ')}
         />
       ))}

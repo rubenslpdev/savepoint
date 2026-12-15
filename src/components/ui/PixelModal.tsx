@@ -61,7 +61,7 @@ export function PixelModal({
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-pixel-outline/80 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-pixel-outline/80 p-4 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -77,7 +77,7 @@ export function PixelModal({
             aria-labelledby={titleId}
             tabIndex={-1}
             className={[
-              'flex max-h-[90dvh] w-full flex-col rounded-none border-4 border-pixel-outline bg-surface-purple text-text-main shadow-pixel-lg outline-none',
+              'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface-purple text-text-main shadow-pixel-lg outline-none',
               SIZE_CLASSES[size],
               className,
             ]
@@ -88,10 +88,10 @@ export function PixelModal({
             exit={{ opacity: 0, scale: 0.94, y: 8 }}
             transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
           >
-            <header className="flex shrink-0 items-start justify-between gap-4 border-b-4 border-pixel-outline bg-bg-content px-4 py-3 sm:px-5">
+            <header className="flex shrink-0 items-start justify-between gap-4 border-b border-line bg-bg-content px-4 py-3 sm:px-5">
               <h2
                 id={titleId}
-                className="font-pixel text-xs leading-relaxed text-accent-yellow sm:text-sm"
+                className="font-pixel text-xs leading-relaxed tracking-wide text-accent-yellow sm:text-sm"
               >
                 {title}
               </h2>
@@ -111,7 +111,7 @@ export function PixelModal({
             </div>
 
             {footer ? (
-              <footer className="flex shrink-0 flex-wrap items-center justify-end gap-3 border-t-4 border-pixel-outline bg-bg-main px-4 py-3 sm:px-5">
+              <footer className="flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-line bg-bg-main px-4 py-3 sm:px-5">
                 {footer}
               </footer>
             ) : null}

@@ -6,3 +6,8 @@ export { PixelCard } from './PixelCard'
 export type { PixelCardPadding, PixelCardProps, PixelCardVariant } from './PixelCard'
 export { PixelModal } from './PixelModal'
 export type { PixelModalProps } from './PixelModal'
+export { SegmentedControl } from './SegmentedControl'
+export type {
+  SegmentedControlProps,
+  SegmentedOption,
+} from './SegmentedControl'

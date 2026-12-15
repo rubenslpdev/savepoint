@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from 'react'
-import { Clock, Crown, Gamepad, Trophy } from 'pixelarticons/react'
+import { BookOpen, Gamepad, Hourglass, Trophy } from 'pixelarticons/react'
 import type { DashboardKPIs } from '../../types/game'
 import { PixelCard } from '../ui'
 
@@ -36,55 +36,55 @@ export function KpiGrid({ kpis }: KpiGridProps) {
       value: kpis.totalGames.toLocaleString(),
       helper: 'Credits rolled',
       icon: Gamepad,
-      iconTone: 'bg-accent-green text-pixel-outline',
+      iconTone: 'border-accent-green/30 bg-accent-green/15 text-accent-green',
     },
     {
       label: 'Total Hours Played',
       value: formatHours(kpis.totalHours),
       helper: 'Playtime on the save file',
-      icon: Clock,
-      iconTone: 'bg-accent-yellow text-pixel-outline',
-    },
-    {
-      label: 'Favorite Genre',
-      value: favoriteGenre,
-      helper: favoriteHelper,
-      icon: Crown,
-      iconTone: 'bg-accent-coral text-pixel-outline',
+      icon: Hourglass,
+      iconTone: 'border-accent-yellow/30 bg-accent-yellow/15 text-accent-yellow',
     },
     {
       label: '100% / Platinum Count',
       value: kpis.completed100Count.toLocaleString(),
       helper: 'Perfect runs completed',
       icon: Trophy,
-      iconTone: 'bg-surface-light text-pixel-outline',
+      iconTone: 'border-logo-yellow/30 bg-logo-yellow/15 text-logo-yellow',
+    },
+    {
+      label: 'Favorite Genre',
+      value: favoriteGenre,
+      helper: favoriteHelper,
+      icon: BookOpen,
+      iconTone: 'border-accent-red/30 bg-accent-red/15 text-accent-red',
     },
   ]
 
   return (
     <section aria-label="Dashboard key metrics">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {items.map(({ label, value, helper, icon: Icon, iconTone }) => {
           const isLongValue = value.length > 8
           return (
             <PixelCard
               key={label}
               variant="dark"
-              padding="md"
-              className="flex flex-col gap-4 border-4"
+              padding="none"
+              className="flex flex-col gap-3 p-4"
             >
-              <div className="flex items-start justify-between gap-3">
-                <p className="max-w-[10rem] font-pixel text-[8px] uppercase leading-relaxed text-text-dim sm:text-[9px]">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim sm:text-[9px]">
                   {label}
                 </p>
                 <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center border-2 border-pixel-outline shadow-pixel-sm ${iconTone}`}
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${iconTone}`}
                 >
-                  <Icon className="h-6 w-6" aria-hidden="true" />
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>
 
-              <div>
+              <div className="mt-auto">
                 <p
                   className={[
                     'break-words font-pixel leading-none text-accent-yellow',
@@ -95,7 +95,7 @@ export function KpiGrid({ kpis }: KpiGridProps) {
                 >
                   {value}
                 </p>
-                <p className="mt-3 font-body text-[10px] leading-relaxed text-text-main/75">
+                <p className="mt-2 font-body text-[10px] leading-relaxed text-text-dim">
                   {helper}
                 </p>
               </div>
