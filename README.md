@@ -4,6 +4,8 @@
 
 Save Point is an interactive, front-end-only portfolio prototype of a personal video game completion tracker with 16-bit RPG style gamification. It ships with rich mock profiles, awards XP for completed games, unlocks achievements, and shows completion statistics through retro-styled charts. All data is stored locally in the browser so the demo works without a backend or login.
 
+![Save Point Backlog screen](src/assets/imgs/Backlog-browser-mockup.jpg)
+
 ## Features
 
 - **Gamified Dashboard** — player card with pixel avatar, level, rank title, animated XP bar, four KPI cards, Recharts visualizations (hours by genre, completions by year or month), and an 8-badge achievements showcase.
@@ -20,6 +22,8 @@ Save Point is an interactive, front-end-only portfolio prototype of a personal v
 - [Pixelarticons](https://pixelarticons.com/) for pixel icons
 - Web Audio API for synthesized retro sound effects
 - `localStorage` for state persistence
+
+![Save Point Dashboardscreen](src/assets/imgs/dashboard-browser-mockup.jpg)
 
 ## Local Development
 
