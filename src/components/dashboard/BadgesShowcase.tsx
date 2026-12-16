@@ -111,23 +111,16 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-2">
-                      <p
-                        className={[
-                          'font-pixel text-[11px] uppercase leading-relaxed tracking-wide',
-                          badge.unlocked
-                            ? 'text-logo-yellow'
-                            : 'text-text-dim',
-                        ].join(' ')}
-                      >
-                        {badge.name}
-                      </p>
-                      {badge.unlocked ? (
-                        <span className="shrink-0 rounded-full border border-accent-green/40 px-1.5 py-0.5 font-pixel text-[10px] uppercase leading-none text-accent-green">
-                          Unlocked
-                        </span>
-                      ) : null}
-                    </div>
+                    <p
+                      className={[
+                        'break-words font-pixel text-[11px] uppercase leading-relaxed tracking-wide',
+                        badge.unlocked
+                          ? 'text-logo-yellow'
+                          : 'text-text-dim',
+                      ].join(' ')}
+                    >
+                      {badge.name}
+                    </p>
                     <p className="mt-1 font-body text-[12px] leading-relaxed text-text-dim">
                       {badge.description}
                     </p>
