@@ -12,14 +12,12 @@ export function Footer({ sfxEnabled, onToggleSfx }: FooterProps) {
     <footer className="border-t border-line bg-bg-main">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-5 sm:flex-row sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-bg-content text-logo-yellow">
-            <img
-              src={icon}
-              alt=""
-              aria-hidden="true"
-              className="pixelated h-6 w-6 object-contain"
-            />
-          </span>
+          <img
+            src={icon}
+            alt=""
+            aria-hidden="true"
+            className="pixelated h-8 w-8 shrink-0 object-contain"
+          />
           <div>
             <p className="font-pixel text-[9px] uppercase leading-relaxed tracking-wide text-accent-yellow">
               Save Point

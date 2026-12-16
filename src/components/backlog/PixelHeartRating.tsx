@@ -1,5 +1,5 @@
-import { Heart } from 'pixelarticons/react'
 import type { HeartRating } from '../../types/game'
+import { PixelHeart } from '../ui'
 
 export interface PixelHeartRatingProps {
   rating: HeartRating
@@ -19,9 +19,9 @@ export function PixelHeartRating({
       className="inline-flex items-center gap-0.5"
     >
       {[1, 2, 3, 4, 5].map((value) => (
-        <Heart
+        <PixelHeart
           key={value}
-          aria-hidden="true"
+          filled={value <= rating}
           className={[
             iconSize,
             'shrink-0',

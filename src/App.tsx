@@ -27,11 +27,13 @@ function App() {
     sfxEnabled,
     setSfxEnabled,
     addGame,
+    updateGame,
   } = useSavePointStore()
 
   const [activeView, setActiveView] = useState<AppView>('dashboard')
   const [newGameOpen, setNewGameOpen] = useState(false)
-  const [newGameSession, setNewGameSession] = useState(0)
+  const [editingGame, setEditingGame] = useState<Game | null>(null)
+  const [modalSession, setModalSession] = useState(0)
   const [notification, setNotification] =
     useState<AddGameNotification | null>(null)
 
@@ -66,16 +68,40 @@ function App() {
     })
   }
 
+  const openNewGame = () => {
+    setNotification(null)
+    setEditingGame(null)
+    setModalSession((session) => session + 1)
+    setNewGameOpen(true)
+  }
+
+  const openEditGame = (game: Game) => {
+    setNotification(null)
+    setNewGameOpen(false)
+    setEditingGame(game)
+    setModalSession((session) => session + 1)
+  }
+
+  const closeGameModal = () => {
+    setNewGameOpen(false)
+    setEditingGame(null)
+  }
+
+  const handleSubmitGame = (game: Game) => {
+    if (editingGame) {
+      updateGame(game)
+      closeGameModal()
+      return
+    }
+    handleAddGame(game)
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-pixel-grid text-text-main">
       <TopBar
         activeView={activeView}
         onViewChange={setActiveView}
-        onNewGame={() => {
-          setNotification(null)
-          setNewGameSession((session) => session + 1)
-          setNewGameOpen(true)
-        }}
+        onNewGame={openNewGame}
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -91,7 +117,11 @@ function App() {
             {activeView === 'dashboard' ? (
               <DashboardView profile={activeProfile} />
             ) : (
-              <BacklogView key={activeProfile.id} profile={activeProfile} />
+              <BacklogView
+                key={activeProfile.id}
+                profile={activeProfile}
+                onEditGame={openEditGame}
+              />
             )}
           </motion.div>
         </AnimatePresence>
@@ -100,10 +130,11 @@ function App() {
       <Footer sfxEnabled={sfxEnabled} onToggleSfx={handleToggleSfx} />
 
       <AddGameModal
-        key={newGameSession}
-        open={newGameOpen}
-        onClose={() => setNewGameOpen(false)}
-        onSubmit={handleAddGame}
+        key={modalSession}
+        open={newGameOpen || editingGame !== null}
+        initialGame={editingGame}
+        onClose={closeGameModal}
+        onSubmit={handleSubmitGame}
       />
 
       <LevelUpToast

@@ -16,6 +16,7 @@ export interface UseSavePointStoreResult {
   setSfxEnabled: (enabled: boolean) => void
   toggleSfx: () => void
   addGame: (game: Game) => void
+  updateGame: (game: Game) => void
   resetToDefaults: () => void
 }
 
@@ -66,6 +67,21 @@ export function useSavePointStore(): UseSavePointStoreResult {
     })
   }, [])
 
+  const updateGame = useCallback((game: Game) => {
+    setState((previous) => {
+      const currentGames = previous.gamesByProfile[DEFAULT_PROFILE_ID] ?? []
+      return {
+        ...previous,
+        gamesByProfile: {
+          ...previous.gamesByProfile,
+          [DEFAULT_PROFILE_ID]: currentGames.map((current) =>
+            current.id === game.id ? game : current,
+          ),
+        },
+      }
+    })
+  }, [])
+
   const resetToDefaults = useCallback(() => {
     setState(resetStorageToDefaults())
   }, [])
@@ -77,6 +93,7 @@ export function useSavePointStore(): UseSavePointStoreResult {
     setSfxEnabled,
     toggleSfx,
     addGame,
+    updateGame,
     resetToDefaults,
   }
 }

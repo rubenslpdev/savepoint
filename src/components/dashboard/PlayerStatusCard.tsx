@@ -10,7 +10,6 @@ export interface PlayerStatusCardProps {
 export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
   const totalXP = calculateTotalXP(profile.games)
   const progress = getLevelProgress(totalXP)
-  const progressPercent = Math.round(progress.progress * 100)
 
   return (
     <PixelCard
@@ -61,11 +60,8 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
             </span>
           </div>
 
-          <div className="min-w-0 pt-1">
-            <span className="font-pixel text-[10px] uppercase leading-relaxed tracking-[0.16em] text-accent-green sm:text-xs">
-              Player Status
-            </span>
-            <h2 className="mt-2 break-words font-pixel text-lg font-bold leading-tight tracking-wide text-text-main sm:text-2xl lg:text-3xl">
+          <div className="min-w-0">
+            <h2 className="break-words font-pixel text-lg font-bold leading-tight tracking-wide text-text-main sm:text-2xl lg:text-3xl">
               {profile.playerName}
             </h2>
             <p className="mt-1.5 font-pixel text-[9px] leading-relaxed tracking-wide text-accent-yellow sm:text-[10px]">
@@ -104,7 +100,7 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
             aria-valuemax={progress.xpForNextLevel}
             aria-valuenow={progress.xpIntoLevel}
             aria-valuetext={`${progress.xpIntoLevel} of ${progress.xpForNextLevel} XP`}
-            className="relative h-5 w-full overflow-hidden rounded-full border border-line bg-bg-main p-0.5 sm:h-6"
+            className="relative h-5 w-full overflow-hidden rounded-full border-2 border-line-strong bg-bg-main p-0.5 sm:h-6"
           >
             <motion.div
               key={profile.id}
@@ -113,11 +109,6 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
               animate={{ width: `${progress.progress * 100}%` }}
               transition={{ duration: 0.65, ease: [0.2, 0, 0, 1] }}
             />
-          </div>
-
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-body text-[10px] leading-none text-text-dim">
-            <span>{progressPercent}% to LVL {progress.level + 1}</span>
-            <span>{progress.xpToNextLevel} XP to go</span>
           </div>
         </div>
       </div>

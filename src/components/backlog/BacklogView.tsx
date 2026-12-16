@@ -12,9 +12,10 @@ import { GameDetailModal } from './GameDetailModal'
 
 export interface BacklogViewProps {
   profile: PlayerProfile
+  onEditGame: (game: Game) => void
 }
 
-export function BacklogView({ profile }: BacklogViewProps) {
+export function BacklogView({ profile, onEditGame }: BacklogViewProps) {
   const [filters, setFilters] = useState<BacklogFilters>(EMPTY_BACKLOG_FILTERS)
   const [selectedGame, setSelectedGame] = useState<Game | null>(null)
 
@@ -60,6 +61,12 @@ export function BacklogView({ profile }: BacklogViewProps) {
   const handleCloseDetail = () => {
     playClick()
     setSelectedGame(null)
+  }
+
+  const handleEditDetail = (game: Game) => {
+    playClick()
+    setSelectedGame(null)
+    onEditGame(game)
   }
 
   return (
@@ -125,7 +132,11 @@ export function BacklogView({ profile }: BacklogViewProps) {
         </PixelCard>
       )}
 
-      <GameDetailModal game={selectedGame} onClose={handleCloseDetail} />
+      <GameDetailModal
+        game={selectedGame}
+        onClose={handleCloseDetail}
+        onEdit={handleEditDetail}
+      />
     </div>
   )
 }

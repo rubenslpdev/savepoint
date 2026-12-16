@@ -71,7 +71,7 @@ export function KpiGrid({ kpis }: KpiGridProps) {
               key={label}
               variant="dark"
               padding="none"
-              className="flex flex-col gap-3 p-4"
+              className="flex flex-col gap-3 border-2 p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <p className="font-pixel text-[9px] uppercase leading-relaxed tracking-wide text-text-dim sm:text-[10px]">

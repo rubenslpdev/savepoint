@@ -1,4 +1,4 @@
-import { Heart, Search, Trophy } from 'pixelarticons/react'
+import { Search, Trophy } from 'pixelarticons/react'
 import {
   useEffect,
   useMemo,
@@ -20,12 +20,14 @@ import {
 } from '../../types/game'
 import { getCoverFallbackHandler } from '../../utils/pixelArt'
 import { playSelect } from '../../utils/sound'
-import { PixelBadge, PixelButton, PixelModal } from '../ui'
+import { PixelBadge, PixelButton, PixelHeart, PixelModal } from '../ui'
 
 export interface AddGameModalProps {
   open: boolean
   onClose: () => void
   onSubmit: (game: Game) => void
+  /** When provided, the modal edits this game instead of adding a new one. */
+  initialGame?: Game | null
 }
 
 interface FormErrors {
@@ -57,19 +59,42 @@ function createGameId(): string {
   return `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 }
 
+function gameToCatalogEntry(game: Game): GameCatalogEntry {
+  return {
+    id: game.id,
+    title: game.title,
+    coverUrl: game.coverUrl,
+    developer: game.developer,
+    releaseYear: game.releaseYear,
+    genres: [...game.genres],
+    defaultPlatform: game.platform,
+    isPreset: false,
+  }
+}
+
 export function AddGameModal({
   open,
   onClose,
   onSubmit,
+  initialGame = null,
 }: AddGameModalProps) {
-  const [query, setQuery] = useState('')
-  const [metadata, setMetadata] = useState<GameCatalogEntry | null>(null)
+  const isEditing = initialGame !== null
+  const [query, setQuery] = useState(initialGame?.title ?? '')
+  const [metadata, setMetadata] = useState<GameCatalogEntry | null>(
+    initialGame ? gameToCatalogEntry(initialGame) : null,
+  )
   const [loading, setLoading] = useState(false)
-  const [hoursPlayed, setHoursPlayed] = useState('')
-  const [platform, setPlatform] = useState<Platform>('PC')
-  const [rating, setRating] = useState<HeartRating>(4)
-  const [completed100Percent, setCompleted100Percent] = useState(false)
-  const [review, setReview] = useState('')
+  const [hoursPlayed, setHoursPlayed] = useState(
+    initialGame ? String(initialGame.hoursPlayed) : '',
+  )
+  const [platform, setPlatform] = useState<Platform>(
+    initialGame?.platform ?? 'PC',
+  )
+  const [rating, setRating] = useState<HeartRating>(initialGame?.rating ?? 4)
+  const [completed100Percent, setCompleted100Percent] = useState(
+    initialGame?.completed100Percent ?? false,
+  )
+  const [review, setReview] = useState(initialGame?.review ?? '')
   const [errors, setErrors] = useState<FormErrors>({})
   const loadTimerRef = useRef<number | null>(null)
 
@@ -94,6 +119,7 @@ export function AddGameModal({
   }, [query])
 
   const showMatches =
+    !isEditing &&
     !loading &&
     query.trim() !== '' &&
     (!metadata ||
@@ -177,7 +203,7 @@ export function AddGameModal({
     }
 
     const game: Game = {
-      id: createGameId(),
+      id: initialGame?.id ?? createGameId(),
       title: metadata.title,
       coverUrl: metadata.coverUrl,
       developer: metadata.developer,
@@ -187,7 +213,7 @@ export function AddGameModal({
       hoursPlayed: parsedHours,
       rating,
       completed100Percent,
-      completionDate: getTodayIsoDate(),
+      completionDate: initialGame?.completionDate ?? getTodayIsoDate(),
     }
     const reviewText = review.trim()
     if (reviewText) game.review = reviewText
@@ -199,7 +225,7 @@ export function AddGameModal({
     <PixelModal
       open={open}
       onClose={onClose}
-      title="Add Completed Game"
+      title={isEditing ? 'Edit Completed Game' : 'Add Completed Game'}
       size="md"
       footer={
         <>
@@ -212,7 +238,7 @@ export function AddGameModal({
             form={FORM_ID}
             disabled={loading}
           >
-            {loading ? 'Searching...' : 'Add Game'}
+            {loading ? 'Searching...' : isEditing ? 'Save Changes' : 'Add Game'}
           </PixelButton>
         </>
       }
@@ -223,100 +249,106 @@ export function AddGameModal({
         noValidate
         className="flex flex-col gap-4"
       >
-        <div>
-          <label htmlFor="add-game-search" className={LABEL_CLASSES}>
-            Search Game Catalog
-          </label>
-          <div className="relative">
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-dim"
-            />
-            <input
-              id="add-game-search"
-              type="search"
-              value={query}
-              onChange={(event) => handleQueryChange(event.target.value)}
-              onKeyDown={handleSearchKeyDown}
-              disabled={loading}
-              autoComplete="off"
-              placeholder="Search a title or developer..."
-              aria-invalid={Boolean(errors.title)}
-              aria-describedby={errors.title ? 'add-game-title-error' : undefined}
-              className={`${CONTROL_CLASSES} pl-9`}
-            />
-          </div>
-          {errors.title ? (
-            <p
-              id="add-game-title-error"
-              role="alert"
-              className="mt-1.5 font-body text-[10px] leading-relaxed text-accent-red"
-            >
-              {errors.title}
-            </p>
-          ) : null}
-        </div>
-
-        <div>
-          <p className={LABEL_CLASSES}>Quick Picks</p>
-          <div className="flex flex-wrap gap-2">
-            {PRESET_GAMES.map((entry) => (
-              <PixelButton
-                key={entry.id}
-                variant={metadata?.id === entry.id ? 'primary' : 'secondary'}
-                size="sm"
-                onClick={() => startCartridgeLoad(entry)}
-                disabled={loading}
-                className="px-2.5 py-2 text-[8px]"
-              >
-                {entry.title}
-              </PixelButton>
-            ))}
-          </div>
-        </div>
-
-        {showMatches ? (
-          <ul
-            aria-label="Cartridge search results"
-            className="overflow-hidden rounded-lg border border-line bg-bg-main"
-          >
-            {matches.length > 0 ? (
-              matches.map((entry) => (
-                <li
-                  key={entry.id}
-                  className="border-b border-line last:border-b-0"
-                >
-                  <button
-                    type="button"
-                    onClick={() => startCartridgeLoad(entry)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left hover:bg-bg-content focus-visible:bg-bg-content"
-                  >
-                    <span className="min-w-0">
-                      <span className="block truncate font-pixel text-[8px] uppercase leading-relaxed text-accent-yellow">
-                        {entry.title}
-                      </span>
-                      <span className="mt-1 block truncate font-body text-[10px] leading-none text-text-dim">
-                        {entry.developer} · {entry.releaseYear}
-                      </span>
-                    </span>
-                    <span className="shrink-0 font-pixel text-[7px] uppercase leading-none text-accent-green">
-                      Load
-                    </span>
-                  </button>
-                </li>
-              ))
-            ) : (
-              <li>
+        {!isEditing ? (
+          <>
+            <div>
+              <label htmlFor="add-game-search" className={LABEL_CLASSES}>
+                Search Game Catalog
+              </label>
+              <div className="relative">
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-dim"
+                />
+                <input
+                  id="add-game-search"
+                  type="search"
+                  value={query}
+                  onChange={(event) => handleQueryChange(event.target.value)}
+                  onKeyDown={handleSearchKeyDown}
+                  disabled={loading}
+                  autoComplete="off"
+                  placeholder="Search a title or developer..."
+                  aria-invalid={Boolean(errors.title)}
+                  aria-describedby={
+                    errors.title ? 'add-game-title-error' : undefined
+                  }
+                  className={`${CONTROL_CLASSES} pl-9`}
+                />
+              </div>
+              {errors.title ? (
                 <p
-                  role="status"
-                  className="px-3 py-2.5 font-body text-[10px] leading-relaxed text-text-dim"
+                  id="add-game-title-error"
+                  role="alert"
+                  className="mt-1.5 font-body text-[10px] leading-relaxed text-accent-red"
                 >
-                  No cartridge found for &quot;{query.trim()}&quot;. Try a preset
-                  or another title.
+                  {errors.title}
                 </p>
-              </li>
-            )}
-          </ul>
+              ) : null}
+            </div>
+
+            <div>
+              <p className={LABEL_CLASSES}>Quick Picks</p>
+              <div className="flex flex-wrap gap-2">
+                {PRESET_GAMES.map((entry) => (
+                  <PixelButton
+                    key={entry.id}
+                    variant={metadata?.id === entry.id ? 'primary' : 'secondary'}
+                    size="sm"
+                    onClick={() => startCartridgeLoad(entry)}
+                    disabled={loading}
+                    className="px-2.5 py-2 text-[8px]"
+                  >
+                    {entry.title}
+                  </PixelButton>
+                ))}
+              </div>
+            </div>
+
+            {showMatches ? (
+              <ul
+                aria-label="Cartridge search results"
+                className="overflow-hidden rounded-lg border border-line bg-bg-main"
+              >
+                {matches.length > 0 ? (
+                  matches.map((entry) => (
+                    <li
+                      key={entry.id}
+                      className="border-b border-line last:border-b-0"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => startCartridgeLoad(entry)}
+                        className="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left hover:bg-bg-content focus-visible:bg-bg-content"
+                      >
+                        <span className="min-w-0">
+                          <span className="block truncate font-pixel text-[8px] uppercase leading-relaxed text-accent-yellow">
+                            {entry.title}
+                          </span>
+                          <span className="mt-1 block truncate font-body text-[10px] leading-none text-text-dim">
+                            {entry.developer} · {entry.releaseYear}
+                          </span>
+                        </span>
+                        <span className="shrink-0 font-pixel text-[7px] uppercase leading-none text-accent-green">
+                          Load
+                        </span>
+                      </button>
+                    </li>
+                  ))
+                ) : (
+                  <li>
+                    <p
+                      role="status"
+                      className="px-3 py-2.5 font-body text-[10px] leading-relaxed text-text-dim"
+                    >
+                      No cartridge found for &quot;{query.trim()}&quot;. Try a
+                      preset or another title.
+                    </p>
+                  </li>
+                )}
+              </ul>
+            ) : null}
+          </>
         ) : null}
 
         <div
@@ -355,7 +387,7 @@ export function AddGameModal({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-pixel text-[7px] uppercase leading-relaxed text-accent-green">
-                  Cartridge Loaded
+                  {isEditing ? 'Editing Entry' : 'Cartridge Loaded'}
                 </p>
                 <h3 className="mt-1 font-pixel text-[10px] leading-relaxed text-accent-yellow sm:text-xs">
                   {metadata.title}
@@ -480,8 +512,8 @@ export function AddGameModal({
                       : 'border-line bg-bg-main hover:border-line-strong',
                   ].join(' ')}
                 >
-                  <Heart
-                    aria-hidden="true"
+                  <PixelHeart
+                    filled={value <= rating}
                     className={[
                       'h-5 w-5',
                       value <= rating ? 'text-accent-red' : 'text-line-strong',

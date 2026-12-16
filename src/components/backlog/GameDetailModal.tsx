@@ -8,6 +8,7 @@ import { PixelHeartRating } from './PixelHeartRating'
 export interface GameDetailModalProps {
   game: Game | null
   onClose: () => void
+  onEdit: (game: Game) => void
 }
 
 function formatCompletionDate(value: string): string {
@@ -23,7 +24,11 @@ function formatCompletionDate(value: string): string {
   }).format(date)
 }
 
-export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
+export function GameDetailModal({
+  game,
+  onClose,
+  onEdit,
+}: GameDetailModalProps) {
   const xp = game ? calculateGameXP(game) : null
 
   return (
@@ -33,9 +38,11 @@ export function GameDetailModal({ game, onClose }: GameDetailModalProps) {
       title={game?.title ?? 'Game Details'}
       size="lg"
       footer={
-        <PixelButton variant="secondary" onClick={onClose}>
-          Close
-        </PixelButton>
+        game ? (
+          <PixelButton variant="primary" onClick={() => onEdit(game)}>
+            Edit
+          </PixelButton>
+        ) : null
       }
     >
       {game && xp ? (
