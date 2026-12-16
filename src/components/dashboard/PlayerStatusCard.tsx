@@ -55,19 +55,19 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
               />
             </div>
 
-            <span className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-bronze bg-bg-main px-2.5 py-1 font-pixel text-[9px] leading-none tracking-wide text-accent-yellow shadow-pixel-sm">
+            <span className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-bronze bg-bg-main px-2.5 py-1 font-pixel text-[12px] leading-none tracking-wide text-accent-yellow shadow-pixel-sm">
               LVL {progress.level}
             </span>
           </div>
 
           <div className="min-w-0">
-            <h2 className="break-words font-pixel text-lg font-bold leading-tight tracking-wide text-text-main sm:text-2xl lg:text-3xl">
+            <h2 className="break-words font-pixel text-xl font-bold leading-tight tracking-wide text-text-main sm:text-3xl lg:text-4xl">
               {profile.playerName}
             </h2>
-            <p className="mt-1.5 font-pixel text-[9px] leading-relaxed tracking-wide text-accent-yellow sm:text-[10px]">
+            <p className="mt-1.5 font-pixel text-[12px] leading-relaxed tracking-wide text-accent-yellow sm:text-[12px]">
               {progress.rankTitle}
             </p>
-            <p className="mt-2 max-w-sm font-body text-[11px] leading-relaxed text-text-dim sm:text-xs">
+            <p className="mt-2 max-w-sm font-body text-[13px] leading-relaxed text-text-dim sm:text-sm">
               {profile.tagline}
             </p>
           </div>
@@ -76,18 +76,18 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
         <div className="min-w-0 flex-1 lg:border-l lg:border-line lg:pl-8">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
             <div>
-              <p className="font-pixel text-[10px] uppercase leading-none tracking-[0.16em] text-text-dim sm:text-xs">
+              <p className="font-pixel text-[12px] uppercase leading-none tracking-[0.16em] text-text-dim sm:text-sm">
                 Experience
               </p>
-              <p className="mt-1.5 font-pixel text-xl leading-none text-accent-yellow sm:text-2xl">
+              <p className="mt-1.5 font-pixel text-2xl leading-none text-accent-yellow sm:text-3xl">
                 LVL {progress.level}
               </p>
             </div>
             <div className="text-right">
-              <p className="font-pixel text-[9px] leading-relaxed text-text-main sm:text-[10px]">
+              <p className="font-pixel text-[12px] leading-relaxed text-text-main sm:text-[12px]">
                 XP {progress.xpIntoLevel} / {progress.xpForNextLevel}
               </p>
-              <p className="mt-1 font-body text-[10px] leading-none text-text-dim">
+              <p className="mt-1 font-body text-[12px] leading-none text-text-dim">
                 Total {progress.totalXP.toLocaleString()} XP
               </p>
             </div>

@@ -91,7 +91,7 @@ export function PixelModal({
             <header className="flex shrink-0 items-start justify-between gap-4 border-b border-line bg-bg-content px-4 py-3 sm:px-5">
               <h2
                 id={titleId}
-                className="font-pixel text-xs leading-relaxed tracking-wide text-accent-yellow sm:text-sm"
+                className="font-pixel text-sm leading-relaxed tracking-wide text-accent-yellow sm:text-base"
               >
                 {title}
               </h2>
@@ -106,7 +106,7 @@ export function PixelModal({
               </PixelButton>
             </header>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 font-body text-sm leading-relaxed sm:p-6">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 font-body text-base leading-relaxed sm:p-6">
               {children}
             </div>
 

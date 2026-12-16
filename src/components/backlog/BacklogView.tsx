@@ -73,13 +73,13 @@ export function BacklogView({ profile, onEditGame }: BacklogViewProps) {
     <div className="flex flex-col gap-5 sm:gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-pixel text-[9px] uppercase leading-relaxed tracking-[0.16em] text-accent-green">
+          <p className="font-pixel text-[12px] uppercase leading-relaxed tracking-[0.16em] text-accent-green">
             Backlog
           </p>
-          <h2 className="mt-2 font-pixel text-base leading-relaxed tracking-wide text-accent-yellow sm:text-lg">
+          <h2 className="mt-2 font-pixel text-lg leading-relaxed tracking-wide text-accent-yellow sm:text-xl">
             Completed Games Library
           </h2>
-          <p className="mt-2 max-w-2xl font-body text-xs leading-relaxed text-text-dim">
+          <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-text-dim">
             {profile.tagline}
           </p>
         </div>
@@ -108,12 +108,12 @@ export function BacklogView({ profile, onEditGame }: BacklogViewProps) {
           padding="lg"
           className="flex flex-col items-center gap-4 py-10 text-center"
         >
-          <p className="font-pixel text-base uppercase leading-relaxed text-accent-yellow sm:text-lg">
+          <p className="font-pixel text-lg uppercase leading-relaxed text-accent-yellow sm:text-xl">
             {profile.games.length === 0
               ? 'No Completed Games Yet'
               : 'No Games Match Your Filters'}
           </p>
-          <p className="max-w-md font-body text-xs leading-relaxed text-text-dim">
+          <p className="max-w-md font-body text-sm leading-relaxed text-text-dim">
             {profile.games.length === 0
               ? 'Add your first completed game with the + New Game button to start your backlog.'
               : 'Try a different search term, adjust the genre or platform filter, or clear all active filters.'}

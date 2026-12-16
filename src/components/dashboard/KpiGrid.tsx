@@ -74,7 +74,7 @@ export function KpiGrid({ kpis }: KpiGridProps) {
               className="flex flex-col gap-3 border-2 p-4"
             >
               <div className="flex items-start justify-between gap-2">
-                <p className="font-pixel text-[9px] uppercase leading-relaxed tracking-wide text-text-dim sm:text-[10px]">
+                <p className="font-pixel text-[12px] uppercase leading-relaxed tracking-wide text-text-dim sm:text-[12px]">
                   {label}
                 </p>
                 <span
@@ -89,13 +89,13 @@ export function KpiGrid({ kpis }: KpiGridProps) {
                   className={[
                     'break-words font-pixel leading-none text-accent-yellow',
                     isLongValue
-                      ? 'text-sm leading-relaxed sm:text-base'
-                      : 'text-xl sm:text-2xl',
+                      ? 'text-base leading-relaxed sm:text-lg'
+                      : 'text-2xl sm:text-3xl',
                   ].join(' ')}
                 >
                   {value}
                 </p>
-                <p className="mt-2 font-body text-[10px] leading-relaxed text-text-dim">
+                <p className="mt-2 font-body text-[12px] leading-relaxed text-text-dim">
                   {helper}
                 </p>
               </div>

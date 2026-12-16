@@ -16,13 +16,13 @@ export function Footer({ sfxEnabled, onToggleSfx }: FooterProps) {
             src={icon}
             alt=""
             aria-hidden="true"
-            className="pixelated h-8 w-8 shrink-0 object-contain"
+            className="pixelated h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
           />
           <div>
-            <p className="font-pixel text-[9px] uppercase leading-relaxed tracking-wide text-accent-yellow">
+            <p className="font-pixel text-[12px] uppercase leading-relaxed tracking-wide text-accent-yellow">
               Save Point
             </p>
-            <p className="mt-1 font-body text-[10px] leading-relaxed text-text-dim">
+            <p className="mt-1 font-body text-[12px] leading-relaxed text-text-dim">
               16-bit game completion tracker · Interactive portfolio prototype
             </p>
           </div>

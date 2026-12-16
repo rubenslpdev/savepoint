@@ -149,30 +149,30 @@ export function LevelUpToast({
               exit={{ opacity: 0, scale: 0.9, y: 10 }}
               transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
             >
-              <p className="font-pixel text-[8px] uppercase leading-relaxed text-accent-green sm:text-[9px]">
+              <p className="font-pixel text-[11px] uppercase leading-relaxed text-accent-green sm:text-[12px]">
                 Quest Complete
               </p>
               <h2
                 id="level-up-title"
-                className="animate-pixel-bob mt-3 font-pixel text-xl leading-relaxed text-accent-yellow sm:text-2xl"
+                className="animate-pixel-bob mt-3 font-pixel text-2xl leading-relaxed text-accent-yellow sm:text-3xl"
               >
                 LEVEL UP!
               </h2>
               <div className="mt-4 rounded-lg border border-line bg-bg-main px-3 py-3">
-                <p className="font-pixel text-[10px] uppercase leading-relaxed text-text-main sm:text-xs">
+                <p className="font-pixel text-[12px] uppercase leading-relaxed text-text-main sm:text-sm">
                   LVL {notification.previousLevel} → LVL {notification.newLevel}
                 </p>
-                <p className="mt-2 font-pixel text-[9px] uppercase leading-relaxed text-accent-coral sm:text-[10px]">
+                <p className="mt-2 font-pixel text-[12px] uppercase leading-relaxed text-accent-coral sm:text-[12px]">
                   {notification.newRankTitle}
                 </p>
               </div>
-              <div className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-line bg-bg-content px-3 py-3 font-body text-xs text-text-main">
+              <div className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-line bg-bg-content px-3 py-3 font-body text-sm text-text-main">
                 <Gamepad className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words text-left">
                   {notification.gameTitle}
                 </span>
               </div>
-              <p className="mt-3 font-pixel text-[10px] uppercase leading-relaxed text-accent-green sm:text-xs">
+              <p className="mt-3 font-pixel text-[12px] uppercase leading-relaxed text-accent-green sm:text-sm">
                 +{notification.xpEarned.toLocaleString()} XP
               </p>
               <PixelButton
@@ -204,16 +204,16 @@ export function LevelUpToast({
                 <Sparkles className="h-6 w-6" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-pixel text-[8px] uppercase leading-relaxed text-accent-yellow sm:text-[9px]">
+                <p className="font-pixel text-[11px] uppercase leading-relaxed text-accent-yellow sm:text-[12px]">
                   Game Saved!
                 </p>
-                <p className="mt-1 break-words font-body text-xs leading-relaxed text-text-main">
+                <p className="mt-1 break-words font-body text-sm leading-relaxed text-text-main">
                   {notification.gameTitle}
                 </p>
-                <p className="mt-1.5 font-pixel text-[9px] uppercase leading-relaxed text-accent-green">
+                <p className="mt-1.5 font-pixel text-[12px] uppercase leading-relaxed text-accent-green">
                   +{notification.xpEarned.toLocaleString()} XP
                 </p>
-                <p className="mt-1 font-body text-[10px] leading-relaxed text-text-dim">
+                <p className="mt-1 font-body text-[12px] leading-relaxed text-text-dim">
                   LVL {notification.newLevel} · {notification.newRankTitle}
                 </p>
               </div>

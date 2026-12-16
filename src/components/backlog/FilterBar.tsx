@@ -13,7 +13,7 @@ export interface FilterBarProps {
 }
 
 const CONTROL_CLASSES =
-  'w-full rounded-lg border border-line bg-bg-main px-3 py-2.5 font-body text-xs text-text-main placeholder:text-text-dim/70 focus-visible:border-accent-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow'
+  'w-full rounded-lg border border-line bg-bg-main px-3 py-2.5 font-body text-sm text-text-main placeholder:text-text-dim/70 focus-visible:border-accent-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow'
 
 const SELECT_CLASSES = `${CONTROL_CLASSES} cursor-pointer appearance-none pr-9`
 
@@ -64,7 +64,7 @@ export function FilterBar({
           <div className="sm:col-span-2 lg:col-span-1">
             <label
               htmlFor="backlog-search"
-              className="mb-1.5 block font-pixel text-[8px] uppercase leading-none tracking-wide text-text-dim"
+              className="mb-1.5 block font-pixel text-[11px] uppercase leading-none tracking-wide text-text-dim"
             >
               Search
             </label>
@@ -89,7 +89,7 @@ export function FilterBar({
           <div>
             <label
               htmlFor="backlog-genre"
-              className="mb-1.5 block font-pixel text-[8px] uppercase leading-none tracking-wide text-text-dim"
+              className="mb-1.5 block font-pixel text-[11px] uppercase leading-none tracking-wide text-text-dim"
             >
               Genre
             </label>
@@ -111,7 +111,7 @@ export function FilterBar({
               </select>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[8px] text-text-dim"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-text-dim"
               >
                 ▼
               </span>
@@ -121,7 +121,7 @@ export function FilterBar({
           <div>
             <label
               htmlFor="backlog-platform"
-              className="mb-1.5 block font-pixel text-[8px] uppercase leading-none tracking-wide text-text-dim"
+              className="mb-1.5 block font-pixel text-[11px] uppercase leading-none tracking-wide text-text-dim"
             >
               Platform
             </label>
@@ -143,7 +143,7 @@ export function FilterBar({
               </select>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[8px] text-text-dim"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-text-dim"
               >
                 ▼
               </span>
@@ -158,7 +158,7 @@ export function FilterBar({
             aria-checked={filters.only100Percent}
             onClick={handleToggle100}
             className={[
-              'inline-flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 font-pixel text-[8px] uppercase leading-none tracking-wide transition-colors sm:text-[9px]',
+              'inline-flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 font-pixel text-[11px] uppercase leading-none tracking-wide transition-colors sm:text-[12px]',
               filters.only100Percent
                 ? 'border-accent-yellow/60 bg-accent-yellow/10 text-text-main'
                 : 'border-line bg-bg-main text-text-dim hover:text-text-main',
@@ -199,7 +199,7 @@ export function FilterBar({
 
           <p
             aria-live="polite"
-            className="ml-auto font-pixel text-[8px] uppercase leading-relaxed text-text-main sm:text-[9px]"
+            className="ml-auto font-pixel text-[11px] uppercase leading-relaxed text-text-main sm:text-[12px]"
           >
             Showing <span className="text-accent-yellow">{resultCount}</span> of{' '}
             {totalCount} games

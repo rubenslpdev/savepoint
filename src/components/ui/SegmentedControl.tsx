@@ -16,8 +16,8 @@ export interface SegmentedControlProps<T extends string> {
 }
 
 const SIZE_CLASSES = {
-  sm: 'px-2.5 py-1.5 text-[8px] gap-1.5',
-  md: 'px-3 py-2 text-[9px] gap-2',
+  sm: 'px-2.5 py-1.5 text-[11px] gap-1.5',
+  md: 'px-3 py-2 text-[12px] gap-2',
 }
 
 /**

@@ -39,10 +39,10 @@ const FORM_ID = 'add-game-form'
 const CARTRIDGE_LOAD_MS = 600
 
 const CONTROL_CLASSES =
-  'w-full rounded-lg border border-line bg-bg-main px-3 py-2.5 font-body text-xs text-text-main placeholder:text-text-dim/70 focus-visible:border-accent-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow disabled:cursor-wait disabled:opacity-60'
+  'w-full rounded-lg border border-line bg-bg-main px-3 py-2.5 font-body text-sm text-text-main placeholder:text-text-dim/70 focus-visible:border-accent-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow disabled:cursor-wait disabled:opacity-60'
 
 const LABEL_CLASSES =
-  'mb-1.5 block font-pixel text-[8px] uppercase leading-none tracking-wide text-text-dim'
+  'mb-1.5 block font-pixel text-[11px] uppercase leading-none tracking-wide text-text-dim'
 
 function getTodayIsoDate(): string {
   const now = new Date()
@@ -280,7 +280,7 @@ export function AddGameModal({
                 <p
                   id="add-game-title-error"
                   role="alert"
-                  className="mt-1.5 font-body text-[10px] leading-relaxed text-accent-red"
+                  className="mt-1.5 font-body text-[12px] leading-relaxed text-accent-red"
                 >
                   {errors.title}
                 </p>
@@ -297,7 +297,7 @@ export function AddGameModal({
                     size="sm"
                     onClick={() => startCartridgeLoad(entry)}
                     disabled={loading}
-                    className="px-2.5 py-2 text-[8px]"
+                    className="px-2.5 py-2 text-[11px]"
                   >
                     {entry.title}
                   </PixelButton>
@@ -322,14 +322,14 @@ export function AddGameModal({
                         className="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left hover:bg-bg-content focus-visible:bg-bg-content"
                       >
                         <span className="min-w-0">
-                          <span className="block truncate font-pixel text-[8px] uppercase leading-relaxed text-accent-yellow">
+                          <span className="block truncate font-pixel text-[11px] uppercase leading-relaxed text-accent-yellow">
                             {entry.title}
                           </span>
-                          <span className="mt-1 block truncate font-body text-[10px] leading-none text-text-dim">
+                          <span className="mt-1 block truncate font-body text-[12px] leading-none text-text-dim">
                             {entry.developer} · {entry.releaseYear}
                           </span>
                         </span>
-                        <span className="shrink-0 font-pixel text-[7px] uppercase leading-none text-accent-green">
+                        <span className="shrink-0 font-pixel text-[10px] uppercase leading-none text-accent-green">
                           Load
                         </span>
                       </button>
@@ -339,7 +339,7 @@ export function AddGameModal({
                   <li>
                     <p
                       role="status"
-                      className="px-3 py-2.5 font-body text-[10px] leading-relaxed text-text-dim"
+                      className="px-3 py-2.5 font-body text-[12px] leading-relaxed text-text-dim"
                     >
                       No cartridge found for &quot;{query.trim()}&quot;. Try a
                       preset or another title.
@@ -371,7 +371,7 @@ export function AddGameModal({
                   style={{ animationDelay: '320ms' }}
                 />
               </span>
-              <p className="font-pixel text-[9px] uppercase leading-relaxed text-accent-yellow sm:text-[10px]">
+              <p className="font-pixel text-[12px] uppercase leading-relaxed text-accent-yellow sm:text-[12px]">
                 Searching cartridge...
               </p>
             </div>
@@ -386,13 +386,13 @@ export function AddGameModal({
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-pixel text-[7px] uppercase leading-relaxed text-accent-green">
+                <p className="font-pixel text-[10px] uppercase leading-relaxed text-accent-green">
                   {isEditing ? 'Editing Entry' : 'Cartridge Loaded'}
                 </p>
-                <h3 className="mt-1 font-pixel text-[10px] leading-relaxed text-accent-yellow sm:text-xs">
+                <h3 className="mt-1 font-pixel text-[12px] leading-relaxed text-accent-yellow sm:text-sm">
                   {metadata.title}
                 </h3>
-                <dl className="mt-2 grid grid-cols-1 gap-1 font-body text-[10px] leading-relaxed text-text-main/85 min-[420px]:grid-cols-2">
+                <dl className="mt-2 grid grid-cols-1 gap-1 font-body text-[12px] leading-relaxed text-text-main/85 min-[420px]:grid-cols-2">
                   <div>
                     <dt className="inline text-text-dim">Developer: </dt>
                     <dd className="inline">{metadata.developer}</dd>
@@ -412,7 +412,7 @@ export function AddGameModal({
               </div>
             </div>
           ) : (
-            <p className="py-2 text-center font-body text-[11px] leading-relaxed text-text-dim">
+            <p className="py-2 text-center font-body text-[13px] leading-relaxed text-text-dim">
               Pick a preset chip or search the catalog to load cartridge
               metadata.
             </p>
@@ -446,7 +446,7 @@ export function AddGameModal({
               <p
                 id="add-game-hours-error"
                 role="alert"
-                className="mt-1.5 font-body text-[10px] leading-relaxed text-accent-red"
+                className="mt-1.5 font-body text-[12px] leading-relaxed text-accent-red"
               >
                 {errors.hours}
               </p>
@@ -476,7 +476,7 @@ export function AddGameModal({
               </select>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-pixel text-[8px] text-text-dim"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-pixel text-[11px] text-text-dim"
               >
                 ▼
               </span>
@@ -522,7 +522,7 @@ export function AddGameModal({
                 </button>
               )
             })}
-            <span className="ml-1 font-pixel text-[9px] leading-none text-text-main">
+            <span className="ml-1 font-pixel text-[12px] leading-none text-text-main">
               {rating} / 5
             </span>
           </div>
@@ -539,7 +539,7 @@ export function AddGameModal({
               setCompleted100Percent((previous) => !previous)
             }}
             className={[
-              'inline-flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 font-pixel text-[8px] uppercase leading-none tracking-wide transition-colors disabled:cursor-wait disabled:opacity-60 sm:text-[9px]',
+              'inline-flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 font-pixel text-[11px] uppercase leading-none tracking-wide transition-colors disabled:cursor-wait disabled:opacity-60 sm:text-[12px]',
               completed100Percent
                 ? 'border-accent-yellow/60 bg-accent-yellow/10 text-text-main'
                 : 'border-line bg-bg-main text-text-dim hover:text-text-main',
@@ -566,7 +566,7 @@ export function AddGameModal({
             <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />
             100% / Achievement
           </button>
-          <span className="font-body text-[10px] leading-relaxed text-text-dim">
+          <span className="font-body text-[12px] leading-relaxed text-text-dim">
             Unlocks +200 completion XP
           </span>
         </div>
@@ -586,7 +586,7 @@ export function AddGameModal({
             placeholder="What made this game memorable?"
             className={`${CONTROL_CLASSES} resize-y`}
           />
-          <p className="mt-1 text-right font-body text-[9px] leading-none text-text-dim">
+          <p className="mt-1 text-right font-body text-[12px] leading-none text-text-dim">
             {review.length}/500
           </p>
         </div>

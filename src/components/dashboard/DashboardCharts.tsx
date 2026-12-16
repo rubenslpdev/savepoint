@@ -44,7 +44,7 @@ const TIMELINE_OPTIONS = [
 
 const AXIS_TICK = {
   fill: '#838f9d',
-  fontSize: 10,
+  fontSize: 12,
   fontFamily: FONT_MONO,
 }
 
@@ -56,21 +56,21 @@ const TOOLTIP_STYLE = {
   borderRadius: 8,
   boxShadow: '0 12px 28px -16px rgba(5, 8, 14, 0.9)',
   fontFamily: FONT_MONO,
-  fontSize: '11px',
+  fontSize: '13px',
   color: '#e8e6df',
 }
 
 const TOOLTIP_LABEL_STYLE = {
   color: '#f2bd49',
   fontFamily: '"Silkscreen", monospace',
-  fontSize: '9px',
+  fontSize: '11px',
   marginBottom: '4px',
 }
 
 function EmptyChartState({ message }: { message: string }) {
   return (
     <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-line bg-bg-main/50 p-4 text-center">
-      <p className="max-w-xs font-body text-xs leading-relaxed text-text-dim">
+      <p className="max-w-xs font-body text-sm leading-relaxed text-text-dim">
         {message}
       </p>
     </div>
@@ -95,14 +95,14 @@ export function DashboardCharts({
       <PixelCard variant="purple" padding="md" className="flex min-w-0 flex-col">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-pixel text-xs uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-sm">
+            <h2 className="font-pixel text-sm uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-base">
               Hours by Genre
             </h2>
-            <p className="mt-1.5 font-body text-[10px] leading-relaxed text-text-dim">
+            <p className="mt-1.5 font-body text-[12px] leading-relaxed text-text-dim">
               Playtime distribution across every logged genre
             </p>
           </div>
-          <span className="rounded-full border border-accent-green/30 bg-accent-green/10 px-2.5 py-1 font-pixel text-[8px] uppercase leading-none text-accent-green">
+          <span className="rounded-full border border-accent-green/30 bg-accent-green/10 px-2.5 py-1 font-pixel text-[11px] uppercase leading-none text-accent-green">
             {genreHours.length} Genres
           </span>
         </div>
@@ -133,7 +133,7 @@ export function DashboardCharts({
                 <YAxis
                   type="category"
                   dataKey="genre"
-                  width={92}
+                  width={110}
                   tick={AXIS_TICK}
                   axisLine={false}
                   tickLine={false}
@@ -170,10 +170,10 @@ export function DashboardCharts({
       <PixelCard variant="purple" padding="md" className="flex min-w-0 flex-col">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-pixel text-xs uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-sm">
+            <h2 className="font-pixel text-sm uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-base">
               Completion Timeline
             </h2>
-            <p className="mt-1.5 font-body text-[10px] leading-relaxed text-text-dim">
+            <p className="mt-1.5 font-body text-[12px] leading-relaxed text-text-dim">
               Games finished by{' '}
               {timelineMode === 'year' ? 'completion year' : 'calendar month'}
             </p>
@@ -252,7 +252,7 @@ export function DashboardCharts({
                 <XAxis
                   dataKey="month"
                   interval={0}
-                  tick={{ ...AXIS_TICK, fontSize: 8 }}
+                  tick={{ ...AXIS_TICK, fontSize: 10 }}
                   axisLine={{ stroke: GRID_STROKE, strokeWidth: 1 }}
                   tickLine={false}
                 />

@@ -73,48 +73,48 @@ export function GameDetailModal({
             <div className="flex min-w-0 flex-col gap-4">
               <div className="flex flex-wrap items-center gap-3 border-b border-line pb-3">
                 <PixelHeartRating rating={game.rating} size="md" />
-                <span className="font-body text-xs text-text-dim">
+                <span className="font-body text-sm text-text-dim">
                   Completed {formatCompletionDate(game.completionDate)}
                 </span>
               </div>
 
               <dl className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
-                  <dt className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
+                  <dt className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
                     Release Year
                   </dt>
-                  <dd className="mt-1.5 font-pixel text-[10px] text-accent-yellow">
+                  <dd className="mt-1.5 font-pixel text-[12px] text-accent-yellow">
                     {game.releaseYear}
                   </dd>
                 </div>
                 <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
-                  <dt className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
+                  <dt className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
                     Developer
                   </dt>
-                  <dd className="mt-1.5 break-words font-body text-xs font-bold text-text-main">
+                  <dd className="mt-1.5 break-words font-body text-sm font-bold text-text-main">
                     {game.developer}
                   </dd>
                 </div>
                 <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
-                  <dt className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
+                  <dt className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
                     Hours Played
                   </dt>
-                  <dd className="mt-1.5 font-pixel text-[10px] text-accent-green">
+                  <dd className="mt-1.5 font-pixel text-[12px] text-accent-green">
                     {game.hoursPlayed}h
                   </dd>
                 </div>
                 <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
-                  <dt className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
+                  <dt className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
                     Completed On
                   </dt>
-                  <dd className="mt-1.5 font-body text-xs font-bold text-text-main">
+                  <dd className="mt-1.5 font-body text-sm font-bold text-text-main">
                     {formatCompletionDate(game.completionDate)}
                   </dd>
                 </div>
               </dl>
 
               <div>
-                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
+                <p className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
                   Genres
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -127,10 +127,10 @@ export function GameDetailModal({
               </div>
 
               <div>
-                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
+                <p className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
                   Personal Notes / Review
                 </p>
-                <blockquote className="mt-2 rounded-r-lg border-l-2 border-accent-yellow bg-bg-main/60 p-3 font-body text-xs italic leading-relaxed text-text-main/90">
+                <blockquote className="mt-2 rounded-r-lg border-l-2 border-accent-yellow bg-bg-main/60 p-3 font-body text-sm italic leading-relaxed text-text-main/90">
                   {game.review?.trim()
                     ? game.review
                     : 'No personal notes recorded for this run.'}
@@ -143,39 +143,39 @@ export function GameDetailModal({
             aria-label="XP earned breakdown"
             className="border-t border-line pt-4"
           >
-            <h3 className="font-pixel text-[10px] uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-xs">
+            <h3 className="font-pixel text-[12px] uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-sm">
               XP Earned Breakdown
             </h3>
             <div className="mt-3 grid gap-2 sm:grid-cols-3">
               <div className="rounded-lg border border-line bg-bg-main/60 p-3">
-                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
+                <p className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
                   Base XP
                 </p>
-                <p className="mt-1.5 font-pixel text-xs text-accent-green">
+                <p className="mt-1.5 font-pixel text-sm text-accent-green">
                   +{xp.baseXP} XP
                 </p>
-                <p className="mt-1 font-body text-[10px] text-text-dim">
+                <p className="mt-1 font-body text-[12px] text-text-dim">
                   Game completed
                 </p>
               </div>
               <div className="rounded-lg border border-line bg-bg-main/60 p-3">
-                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
+                <p className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
                   Hours Bonus
                 </p>
-                <p className="mt-1.5 font-pixel text-xs text-accent-yellow">
+                <p className="mt-1.5 font-pixel text-sm text-accent-yellow">
                   +{xp.hoursBonus} XP
                 </p>
-                <p className="mt-1 font-body text-[10px] text-text-dim">
+                <p className="mt-1 font-body text-[12px] text-text-dim">
                   {Math.floor(Math.max(0, game.hoursPlayed))}h × 10 XP
                 </p>
               </div>
               <div className="rounded-lg border border-line bg-bg-main/60 p-3">
-                <p className="font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-text-dim">
+                <p className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
                   100% Bonus
                 </p>
                 <p
                   className={[
-                    'mt-1.5 font-pixel text-xs',
+                    'mt-1.5 font-pixel text-sm',
                     xp.completion100Bonus > 0
                       ? 'text-accent-coral'
                       : 'text-text-dim',
@@ -183,7 +183,7 @@ export function GameDetailModal({
                 >
                   +{xp.completion100Bonus} XP
                 </p>
-                <p className="mt-1 font-body text-[10px] text-text-dim">
+                <p className="mt-1 font-body text-[12px] text-text-dim">
                   {game.completed100Percent
                     ? 'Full completion bonus'
                     : 'Not 100% completed'}
@@ -192,10 +192,10 @@ export function GameDetailModal({
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-bg-main/60 px-3 py-2.5">
-              <span className="font-pixel text-[9px] uppercase leading-none text-text-main">
+              <span className="font-pixel text-[12px] uppercase leading-none text-text-main">
                 Total XP Earned
               </span>
-              <span className="font-pixel text-sm leading-none text-accent-yellow">
+              <span className="font-pixel text-base leading-none text-accent-yellow">
                 +{xp.totalXP.toLocaleString()} XP
               </span>
             </div>

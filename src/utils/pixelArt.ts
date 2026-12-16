@@ -134,7 +134,7 @@ export function getPixelCoverFallback(title: string): string {
   const hash = hashString(title)
   const palette = COVER_PALETTES[hash % COVER_PALETTES.length]
   const rng = createRng(hash)
-  const label = escapeXml(truncateLabel(title, 15))
+  const label = escapeXml(truncateLabel(title, 13))
 
   const stars: string[] = []
   for (let index = 0; index < 10; index += 1) {
@@ -185,7 +185,7 @@ export function getPixelCoverFallback(title: string): string {
     `<rect x="8" y="118" width="104" height="32" fill="${OUTLINE}"/>`,
     `<rect x="12" y="122" width="96" height="24" fill="${palette.plate}"/>`,
     `<rect x="12" y="122" width="96" height="3" fill="${palette.accent}"/>`,
-    `<text x="60" y="138" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="${palette.accent}">${label}</text>`,
+    `<text x="60" y="138" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="${palette.accent}">${label}</text>`,
     `<rect x="4" y="4" width="112" height="152" fill="none" stroke="${OUTLINE}" stroke-width="8"/>`,
     `</svg>`,
   ].join('')

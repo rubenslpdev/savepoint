@@ -70,10 +70,10 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
     <PixelCard variant="purple" padding="md" className="sm:p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-pixel text-xs uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-sm">
+          <h2 className="font-pixel text-sm uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-base">
             Achievements
           </h2>
-          <p className="mt-1.5 font-body text-[10px] leading-relaxed text-text-dim">
+          <p className="mt-1.5 font-body text-[12px] leading-relaxed text-text-dim">
             Hover or focus a badge to see its unlock requirement
           </p>
         </div>
@@ -114,7 +114,7 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
                     <div className="flex items-start justify-between gap-2">
                       <p
                         className={[
-                          'font-pixel text-[8px] uppercase leading-relaxed tracking-wide',
+                          'font-pixel text-[11px] uppercase leading-relaxed tracking-wide',
                           badge.unlocked
                             ? 'text-logo-yellow'
                             : 'text-text-dim',
@@ -123,19 +123,19 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
                         {badge.name}
                       </p>
                       {badge.unlocked ? (
-                        <span className="shrink-0 rounded-full border border-accent-green/40 px-1.5 py-0.5 font-pixel text-[7px] uppercase leading-none text-accent-green">
+                        <span className="shrink-0 rounded-full border border-accent-green/40 px-1.5 py-0.5 font-pixel text-[10px] uppercase leading-none text-accent-green">
                           Unlocked
                         </span>
                       ) : null}
                     </div>
-                    <p className="mt-1 font-body text-[10px] leading-relaxed text-text-dim">
+                    <p className="mt-1 font-body text-[12px] leading-relaxed text-text-dim">
                       {badge.description}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-auto pt-3">
-                  <div className="flex items-center justify-between gap-2 font-body text-[9px] leading-none">
+                  <div className="flex items-center justify-between gap-2 font-body text-[12px] leading-none">
                     <span
                       className={
                         badge.unlocked ? 'text-accent-green' : 'text-text-dim'
@@ -158,9 +158,9 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
 
               <div
                 role="tooltip"
-                className="pointer-events-none absolute left-0 right-0 top-full z-30 mt-2 hidden rounded-lg border border-line bg-bg-main p-2 font-body text-[10px] leading-relaxed text-text-main shadow-pixel group-hover:block group-focus-within:block"
+                className="pointer-events-none absolute left-0 right-0 top-full z-30 mt-2 hidden rounded-lg border border-line bg-bg-main p-2 font-body text-[12px] leading-relaxed text-text-main shadow-pixel group-hover:block group-focus-within:block"
               >
-                <span className="block font-pixel text-[8px] uppercase leading-relaxed tracking-wide text-accent-yellow">
+                <span className="block font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-accent-yellow">
                   Requirement
                 </span>
                 <span className="mt-1 block">{badge.requirement}</span>

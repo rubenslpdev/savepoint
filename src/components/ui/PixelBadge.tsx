@@ -27,8 +27,8 @@ const VARIANT_CLASSES: Record<PixelBadgeVariant, string> = {
 }
 
 const SIZE_CLASSES = {
-  sm: 'px-2 py-1 text-[7px]',
-  md: 'px-2.5 py-1.5 text-[8px]',
+  sm: 'px-2 py-1 text-[10px]',
+  md: 'px-2.5 py-1.5 text-[11px]',
 }
 
 export function PixelBadge({

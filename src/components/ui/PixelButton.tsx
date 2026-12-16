@@ -22,9 +22,9 @@ const VARIANT_CLASSES: Record<PixelButtonVariant, string> = {
 }
 
 const SIZE_CLASSES: Record<PixelButtonSize, string> = {
-  sm: 'px-3 py-2 text-[9px] gap-1.5',
-  md: 'px-4 py-2.5 text-[10px] gap-2',
-  lg: 'px-5 py-3 text-[11px] gap-2.5',
+  sm: 'px-3 py-2 text-[12px] gap-1.5',
+  md: 'px-4 py-2.5 text-[12px] gap-2',
+  lg: 'px-5 py-3 text-[13px] gap-2.5',
 }
 
 export const PixelButton = forwardRef<HTMLButtonElement, PixelButtonProps>(

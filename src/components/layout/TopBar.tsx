@@ -42,7 +42,7 @@ export function TopBar({
           <img
             src={logo}
             alt="Save Point"
-            className="h-7 w-auto shrink-0 sm:h-10"
+            className="h-11 w-auto shrink-0 sm:h-12"
           />
         </button>
 

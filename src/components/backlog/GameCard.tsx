@@ -41,13 +41,13 @@ export function GameCard({ game, onSelect }: GameCardProps) {
             100%
           </PixelBadge>
         ) : null}
-        <span className="absolute left-2 top-2 rounded-md border border-line bg-bg-main/90 px-1.5 py-1 font-pixel text-[7px] uppercase leading-none text-text-main">
+        <span className="absolute left-2 top-2 rounded-md border border-line bg-bg-main/90 px-1.5 py-1 font-pixel text-[10px] uppercase leading-none text-text-main">
           {game.platform}
         </span>
       </span>
 
       <span className="flex flex-1 flex-col gap-2.5 p-3.5">
-        <span className="line-clamp-2 min-h-[2.5rem] font-pixel text-[9px] leading-relaxed text-accent-yellow">
+        <span className="line-clamp-2 min-h-[2.5rem] font-pixel text-[12px] leading-relaxed text-accent-yellow">
           {game.title}
         </span>
 
@@ -66,7 +66,7 @@ export function GameCard({ game, onSelect }: GameCardProps) {
 
         <span className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-2.5">
           <PixelHeartRating rating={game.rating} />
-          <span className="font-body text-[10px] leading-none text-text-dim">
+          <span className="font-body text-[12px] leading-none text-text-dim">
             {game.hoursPlayed}h
           </span>
         </span>
