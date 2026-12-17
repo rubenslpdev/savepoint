@@ -15,7 +15,7 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
     <PixelCard
       variant="purple"
       padding="lg"
-      className="border-bronze bg-surface-purple"
+      className="border-2 border-accent-yellow bg-surface-purple"
     >
       <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-8">
         <div className="flex items-center gap-5 sm:gap-6">
