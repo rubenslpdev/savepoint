@@ -16,7 +16,7 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
       <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-8">
         <div className="flex items-center gap-5 sm:gap-6">
           <div className="relative shrink-0">
-            <div className="relative rounded-xl border-2 border-bronze bg-bg-main p-1.5 shadow-pixel">
+            <div className="relative rounded-xl border border-bronze bg-bg-main p-1.5 shadow-pixel">
               <div className="relative overflow-hidden rounded-lg border border-logo-yellow/50 bg-surface-teal">
                 <img
                   src={profile.avatar}
@@ -57,7 +57,7 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
           </div>
 
           <div className="min-w-0">
-            <h2 className="break-words font-pixel text-xl font-bold leading-tight tracking-wide text-text-main sm:text-3xl lg:text-4xl">
+            <h2 className="wrap-break-word font-pixel text-xl font-bold leading-tight tracking-wide text-text-main sm:text-3xl lg:text-4xl">
               {profile.playerName}
             </h2>
             <p className="mt-1.5 font-pixel text-[12px] leading-relaxed tracking-wide text-accent-yellow">
