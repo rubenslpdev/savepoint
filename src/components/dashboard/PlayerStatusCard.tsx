@@ -12,7 +12,7 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
   const progress = getLevelProgress(totalXP)
 
   return (
-    <PixelCard padding="lg" borderClassName="border-4 border-accent-yellow">
+    <PixelCard padding="lg" borderClassName="border-2 border-accent-yellow">
       <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-8">
         <div className="flex items-center gap-5 sm:gap-6">
           <div className="relative shrink-0">

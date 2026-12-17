@@ -423,7 +423,7 @@ const RPG_FANATIC_GAMES: Game[] = [
 
 export const DEFAULT_PROFILE: PlayerProfile = {
   id: 'rpg-fanatic',
-  playerName: 'EdgeLord420',
+  playerName: '666Slayer',
   tagline: 'Epic quests, deep builds, and 100-hour save files.',
   avatar: portrait,
   games: RPG_FANATIC_GAMES,
