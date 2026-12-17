@@ -1,8 +1,7 @@
 import { Trophy } from 'pixelarticons/react'
 import type { Game } from '../../types/game'
-import { getCoverFallbackHandler } from '../../utils/pixelArt'
 import { playClick } from '../../utils/sound'
-import { PixelBadge } from '../ui'
+import { CoverImage, PixelBadge } from '../ui'
 import { PixelHeartRating } from './PixelHeartRating'
 
 export interface GameCardProps {
@@ -21,15 +20,14 @@ export function GameCard({ game, onSelect }: GameCardProps) {
       type="button"
       onClick={handleSelect}
       aria-label={`Open details for ${game.title}`}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-surface-purple text-left shadow-pixel transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-pixel-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-bg-content text-left shadow-pixel transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-pixel-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow"
     >
       <span className="relative block aspect-[2/3] w-full overflow-hidden border-b border-line bg-bg-main">
-        <img
+        <CoverImage
+          title={game.title}
           src={game.coverUrl}
-          alt={`${game.title} cover art`}
           loading="lazy"
-          onError={getCoverFallbackHandler(game.title)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          className="transition-transform duration-300 group-hover:scale-[1.02]"
         />
         {game.completed100Percent ? (
           <PixelBadge

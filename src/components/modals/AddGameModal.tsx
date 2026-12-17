@@ -7,20 +7,30 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react'
+import { PRESET_GAMES, searchGameCatalog } from '../../data/mockGames'
 import {
-  PRESET_GAMES,
-  searchGameCatalog,
-} from '../../data/mockGames'
-import {
+  HEART_RATING_VALUES,
   PLATFORMS,
   type Game,
   type GameCatalogEntry,
   type HeartRating,
   type Platform,
 } from '../../types/game'
-import { getCoverFallbackHandler } from '../../utils/pixelArt'
+import { cx } from '../../utils/cx'
+import { XP_RULES } from '../../utils/gamification'
 import { playSelect } from '../../utils/sound'
-import { PixelBadge, PixelButton, PixelHeart, PixelModal } from '../ui'
+import {
+  CoverImage,
+  FIELD_CONTROL_CLASSES,
+  FIELD_ERROR_CLASSES,
+  FIELD_LABEL_CLASSES,
+  PixelBadge,
+  PixelButton,
+  PixelHeart,
+  PixelModal,
+  PixelSelect,
+  PixelToggle,
+} from '../ui'
 
 export interface AddGameModalProps {
   open: boolean
@@ -37,12 +47,14 @@ interface FormErrors {
 
 const FORM_ID = 'add-game-form'
 const CARTRIDGE_LOAD_MS = 600
+const SEARCH_RESULT_LIMIT = 5
+const MAX_REVIEW_LENGTH = 500
 
-const CONTROL_CLASSES =
-  'w-full rounded-lg border border-line bg-bg-main px-3 py-2.5 font-body text-sm text-text-main placeholder:text-text-dim/70 focus-visible:border-accent-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow disabled:cursor-wait disabled:opacity-60'
-
-const LABEL_CLASSES =
-  'mb-1.5 block font-pixel text-[11px] uppercase leading-none tracking-wide text-text-dim'
+const LOADING_DOTS = [
+  { colorClass: 'bg-accent-yellow', delayMs: 0 },
+  { colorClass: 'bg-accent-green', delayMs: 160 },
+  { colorClass: 'bg-logo-yellow', delayMs: 320 },
+] as const
 
 function getTodayIsoDate(): string {
   const now = new Date()
@@ -72,6 +84,15 @@ function gameToCatalogEntry(game: Game): GameCatalogEntry {
   }
 }
 
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null
+  return (
+    <p id={id} role="alert" className={FIELD_ERROR_CLASSES}>
+      {message}
+    </p>
+  )
+}
+
 export function AddGameModal({
   open,
   onClose,
@@ -98,24 +119,22 @@ export function AddGameModal({
   const [errors, setErrors] = useState<FormErrors>({})
   const loadTimerRef = useRef<number | null>(null)
 
-  useEffect(() => {
-    if (!open && loadTimerRef.current !== null) {
+  const clearLoadTimer = () => {
+    if (loadTimerRef.current !== null) {
       window.clearTimeout(loadTimerRef.current)
       loadTimerRef.current = null
     }
-  }, [open])
+  }
 
   useEffect(() => {
-    return () => {
-      if (loadTimerRef.current !== null) {
-        window.clearTimeout(loadTimerRef.current)
-      }
-    }
-  }, [])
+    if (!open) clearLoadTimer()
+  }, [open])
+
+  useEffect(() => clearLoadTimer, [])
 
   const matches = useMemo(() => {
     if (!query.trim()) return []
-    return searchGameCatalog(query).slice(0, 5)
+    return searchGameCatalog(query).slice(0, SEARCH_RESULT_LIMIT)
   }, [query])
 
   const showMatches =
@@ -126,10 +145,7 @@ export function AddGameModal({
       metadata.title.toLowerCase() !== query.trim().toLowerCase())
 
   const startCartridgeLoad = (entry: GameCatalogEntry) => {
-    if (loadTimerRef.current !== null) {
-      window.clearTimeout(loadTimerRef.current)
-    }
-
+    clearLoadTimer()
     playSelect()
     setQuery(entry.title)
     setMetadata(null)
@@ -252,7 +268,7 @@ export function AddGameModal({
         {!isEditing ? (
           <>
             <div>
-              <label htmlFor="add-game-search" className={LABEL_CLASSES}>
+              <label htmlFor="add-game-search" className={FIELD_LABEL_CLASSES}>
                 Search Game Catalog
               </label>
               <div className="relative">
@@ -273,22 +289,14 @@ export function AddGameModal({
                   aria-describedby={
                     errors.title ? 'add-game-title-error' : undefined
                   }
-                  className={`${CONTROL_CLASSES} pl-9`}
+                  className={`${FIELD_CONTROL_CLASSES} pl-9`}
                 />
               </div>
-              {errors.title ? (
-                <p
-                  id="add-game-title-error"
-                  role="alert"
-                  className="mt-1.5 font-body text-[12px] leading-relaxed text-accent-red"
-                >
-                  {errors.title}
-                </p>
-              ) : null}
+              <FieldError id="add-game-title-error" message={errors.title} />
             </div>
 
             <div>
-              <p className={LABEL_CLASSES}>Quick Picks</p>
+              <p className={FIELD_LABEL_CLASSES}>Quick Picks</p>
               <div className="flex flex-wrap gap-2">
                 {PRESET_GAMES.map((entry) => (
                   <PixelButton
@@ -357,33 +365,30 @@ export function AddGameModal({
         >
           {loading ? (
             <div className="flex items-center gap-3 py-5">
-              <span
-                aria-hidden="true"
-                className="flex items-center gap-1.5"
-              >
-                <span className="animate-pixel-blink inline-block h-3 w-3 rounded-sm bg-accent-yellow" />
-                <span
-                  className="animate-pixel-blink inline-block h-3 w-3 rounded-sm bg-accent-green"
-                  style={{ animationDelay: '160ms' }}
-                />
-                <span
-                  className="animate-pixel-blink inline-block h-3 w-3 rounded-sm bg-accent-coral"
-                  style={{ animationDelay: '320ms' }}
-                />
+              <span aria-hidden="true" className="flex items-center gap-1.5">
+                {LOADING_DOTS.map((dot) => (
+                  <span
+                    key={dot.colorClass}
+                    className={cx(
+                      'animate-pixel-blink inline-block h-3 w-3 rounded-sm',
+                      dot.colorClass,
+                    )}
+                    style={
+                      dot.delayMs
+                        ? { animationDelay: `${dot.delayMs}ms` }
+                        : undefined
+                    }
+                  />
+                ))}
               </span>
-              <p className="font-pixel text-[12px] uppercase leading-relaxed text-accent-yellow sm:text-[12px]">
+              <p className="font-pixel text-[12px] uppercase leading-relaxed text-accent-yellow">
                 Searching cartridge...
               </p>
             </div>
           ) : metadata ? (
             <div className="flex gap-3">
               <div className="aspect-[2/3] w-20 shrink-0 overflow-hidden rounded-md border border-line bg-surface-dark sm:w-24">
-                <img
-                  src={metadata.coverUrl}
-                  alt={`${metadata.title} cover art`}
-                  onError={getCoverFallbackHandler(metadata.title)}
-                  className="h-full w-full object-cover"
-                />
+                <CoverImage title={metadata.title} src={metadata.coverUrl} />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-pixel text-[10px] uppercase leading-relaxed text-accent-green">
@@ -404,7 +409,7 @@ export function AddGameModal({
                 </dl>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {metadata.genres.map((genre) => (
-                    <PixelBadge key={genre} variant="coral" size="sm">
+                    <PixelBadge key={genre} variant="gold" size="sm">
                       {genre}
                     </PixelBadge>
                   ))}
@@ -421,7 +426,7 @@ export function AddGameModal({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="add-game-hours" className={LABEL_CLASSES}>
+            <label htmlFor="add-game-hours" className={FIELD_LABEL_CLASSES}>
               Hours Played <span className="text-accent-red">*</span>
             </label>
             <input
@@ -440,58 +445,32 @@ export function AddGameModal({
               placeholder="e.g. 42.5"
               aria-invalid={Boolean(errors.hours)}
               aria-describedby={errors.hours ? 'add-game-hours-error' : undefined}
-              className={CONTROL_CLASSES}
+              className={FIELD_CONTROL_CLASSES}
             />
-            {errors.hours ? (
-              <p
-                id="add-game-hours-error"
-                role="alert"
-                className="mt-1.5 font-body text-[12px] leading-relaxed text-accent-red"
-              >
-                {errors.hours}
-              </p>
-            ) : null}
+            <FieldError id="add-game-hours-error" message={errors.hours} />
           </div>
 
-          <div>
-            <label htmlFor="add-game-platform" className={LABEL_CLASSES}>
-              Platform
-            </label>
-            <div className="relative">
-              <select
-                id="add-game-platform"
-                value={platform}
-                onChange={(event) => {
-                  playSelect()
-                  setPlatform(event.target.value as Platform)
-                }}
-                disabled={loading}
-                className={`${CONTROL_CLASSES} cursor-pointer appearance-none pr-9`}
-              >
-                {PLATFORMS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-pixel text-[11px] text-text-dim"
-              >
-                ▼
-              </span>
-            </div>
-          </div>
+          <PixelSelect
+            id="add-game-platform"
+            label="Platform"
+            value={platform}
+            options={PLATFORMS}
+            disabled={loading}
+            onChange={(event) => {
+              playSelect()
+              setPlatform(event.target.value as Platform)
+            }}
+          />
         </div>
 
         <div>
-          <p className={LABEL_CLASSES}>Heart Rating</p>
+          <p className={FIELD_LABEL_CLASSES}>Heart Rating</p>
           <div
             role="radiogroup"
             aria-label="Heart rating"
             className="flex flex-wrap items-center gap-2"
           >
-            {([1, 2, 3, 4, 5] as const).map((value) => {
+            {HEART_RATING_VALUES.map((value) => {
               const isSelected = rating === value
               return (
                 <button
@@ -505,89 +484,63 @@ export function AddGameModal({
                     setRating(value)
                   }}
                   disabled={loading}
-                  className={[
+                  className={cx(
                     'flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-wait disabled:opacity-60',
                     isSelected
                       ? 'border-accent-yellow bg-accent-yellow/15'
                       : 'border-line bg-bg-main hover:border-line-strong',
-                  ].join(' ')}
+                  )}
                 >
                   <PixelHeart
                     filled={value <= rating}
-                    className={[
+                    className={cx(
                       'h-5 w-5',
                       value <= rating ? 'text-accent-red' : 'text-line-strong',
-                    ].join(' ')}
+                    )}
                   />
                 </button>
               )
             })}
             <span className="ml-1 font-pixel text-[12px] leading-none text-text-main">
-              {rating} / 5
+              {rating} / {HEART_RATING_VALUES.length}
             </span>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={completed100Percent}
+          <PixelToggle
+            checked={completed100Percent}
             disabled={loading}
-            onClick={() => {
+            onToggle={() => {
               playSelect()
               setCompleted100Percent((previous) => !previous)
             }}
-            className={[
-              'inline-flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 font-pixel text-[11px] uppercase leading-none tracking-wide transition-colors disabled:cursor-wait disabled:opacity-60 sm:text-[12px]',
-              completed100Percent
-                ? 'border-accent-yellow/60 bg-accent-yellow/10 text-text-main'
-                : 'border-line bg-bg-main text-text-dim hover:text-text-main',
-            ].join(' ')}
           >
-            <span
-              aria-hidden="true"
-              className={[
-                'relative h-4 w-7 shrink-0 rounded-full border transition-colors',
-                completed100Percent
-                  ? 'border-accent-yellow/60 bg-accent-yellow/30'
-                  : 'border-line bg-surface-dark',
-              ].join(' ')}
-            >
-              <span
-                className={[
-                  'absolute top-0.5 h-2.5 w-2.5 rounded-full transition-all duration-150',
-                  completed100Percent
-                    ? 'left-3.5 bg-accent-yellow'
-                    : 'left-0.5 bg-text-dim',
-                ].join(' ')}
-              />
-            </span>
             <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />
             100% / Achievement
-          </button>
+          </PixelToggle>
           <span className="font-body text-[12px] leading-relaxed text-text-dim">
-            Unlocks +200 completion XP
+            Unlocks +{XP_RULES.completion100Bonus} completion XP
           </span>
         </div>
 
         <div>
-          <label htmlFor="add-game-review" className={LABEL_CLASSES}>
+          <label htmlFor="add-game-review" className={FIELD_LABEL_CLASSES}>
             Personal Review / Notes{' '}
             <span className="text-text-dim/70">(optional)</span>
           </label>
           <textarea
             id="add-game-review"
             rows={3}
-            maxLength={500}
+            maxLength={MAX_REVIEW_LENGTH}
             value={review}
             onChange={(event) => setReview(event.target.value)}
             disabled={loading}
             placeholder="What made this game memorable?"
-            className={`${CONTROL_CLASSES} resize-y`}
+            className={`${FIELD_CONTROL_CLASSES} resize-y`}
           />
           <p className="mt-1 text-right font-body text-[12px] leading-none text-text-dim">
-            {review.length}/500
+            {review.length}/{MAX_REVIEW_LENGTH}
           </p>
         </div>
       </form>

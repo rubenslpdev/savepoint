@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { cx } from '../../utils/cx'
 import { PixelButton } from './PixelButton'
 
 export interface PixelModalProps {
@@ -9,12 +10,11 @@ export interface PixelModalProps {
   title: ReactNode
   children: ReactNode
   footer?: ReactNode
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'md' | 'lg'
   className?: string
 }
 
 const SIZE_CLASSES = {
-  sm: 'max-w-md',
   md: 'max-w-xl',
   lg: 'max-w-3xl',
 }
@@ -61,7 +61,7 @@ export function PixelModal({
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-pixel-outline/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-bg-main/80 p-4 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -76,13 +76,11 @@ export function PixelModal({
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            className={[
-              'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface-purple text-text-main shadow-pixel-lg outline-none',
+            className={cx(
+              'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-2xl border border-line bg-bg-content text-text-main shadow-pixel-lg outline-none',
               SIZE_CLASSES[size],
               className,
-            ]
-              .filter(Boolean)
-              .join(' ')}
+            )}
             initial={{ opacity: 0, scale: 0.92, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 8 }}

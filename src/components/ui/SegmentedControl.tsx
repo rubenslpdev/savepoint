@@ -1,9 +1,10 @@
-import type { ComponentType, SVGProps } from 'react'
+import type { IconComponent } from '../../types/ui'
+import { cx } from '../../utils/cx'
 
 export interface SegmentedOption<T extends string> {
   value: T
   label: string
-  icon?: ComponentType<SVGProps<SVGSVGElement>>
+  icon?: IconComponent
 }
 
 export interface SegmentedControlProps<T extends string> {
@@ -35,12 +36,10 @@ export function SegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className={[
+      className={cx(
         'inline-flex items-center gap-1 rounded-xl border border-line bg-bg-main/80 p-1',
         className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      )}
     >
       {options.map(({ value: optionValue, label, icon: Icon }) => {
         const isActive = optionValue === value
@@ -50,13 +49,13 @@ export function SegmentedControl<T extends string>({
             type="button"
             onClick={() => onChange(optionValue)}
             aria-pressed={isActive}
-            className={[
+            className={cx(
               'inline-flex cursor-pointer items-center justify-center rounded-lg border font-pixel uppercase leading-none tracking-wide transition-colors duration-150',
               SIZE_CLASSES[size],
               isActive
                 ? 'border-line-strong bg-surface-teal text-accent-yellow shadow-pixel-sm'
                 : 'border-transparent text-text-dim hover:text-text-main',
-            ].join(' ')}
+            )}
           >
             {Icon ? (
               <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

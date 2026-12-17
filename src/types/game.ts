@@ -40,8 +40,10 @@ export const GENRES = [
 
 export type Genre = (typeof GENRES)[number]
 
+export const HEART_RATING_VALUES = [1, 2, 3, 4, 5] as const
+
 /** Personal heart rating shown on game cards (1–5). */
-export type HeartRating = 1 | 2 | 3 | 4 | 5
+export type HeartRating = (typeof HEART_RATING_VALUES)[number]
 
 export interface Game {
   id: string
@@ -63,11 +65,9 @@ export interface Game {
 
 export interface PlayerProfile {
   id: string
-  /** Short profile label, e.g. "RPG Fanatic". */
-  name: string
   /** In-game player name displayed on the status card. */
   playerName: string
-  /** Short profile description shown in the profile switcher. */
+  /** Short profile description shown on the backlog view. */
   tagline: string
   /** Pixel-art avatar identifier or asset URL. */
   avatar: string
@@ -76,6 +76,16 @@ export interface PlayerProfile {
 
 export type BadgeRarity = 'bronze' | 'silver' | 'gold'
 
+export type BadgeIcon =
+  | 'gamepad'
+  | 'sword'
+  | 'clock'
+  | 'sparkles'
+  | 'trophy'
+  | 'checklist'
+  | 'heart'
+  | 'hourglass'
+
 export interface Badge {
   id: string
   name: string
@@ -83,7 +93,7 @@ export interface Badge {
   /** Human-readable unlock requirement shown on locked badges. */
   requirement: string
   /** Stable icon key for mapping to a pixel icon in the UI. */
-  icon: string
+  icon: BadgeIcon
   rarity: BadgeRarity
 }
 

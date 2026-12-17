@@ -1,4 +1,4 @@
-import { useMemo, useState, type ComponentType, type SVGProps } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Clock,
   Gamepad,
@@ -9,7 +9,9 @@ import {
   Sword,
   Trophy,
 } from 'pixelarticons/react'
-import type { BadgeProgress, BadgeRarity } from '../../types/game'
+import type { BadgeIcon, BadgeProgress, BadgeRarity } from '../../types/game'
+import type { IconComponent } from '../../types/ui'
+import { cx } from '../../utils/cx'
 import { playClick } from '../../utils/sound'
 import { PixelBadge, PixelButton, PixelCard } from '../ui'
 
@@ -17,10 +19,7 @@ export interface BadgesShowcaseProps {
   badges: BadgeProgress[]
 }
 
-const BADGE_ICONS: Record<
-  string,
-  ComponentType<SVGProps<SVGSVGElement>>
-> = {
+const BADGE_ICONS: Record<BadgeIcon, IconComponent> = {
   checklist: ListBox,
   clock: Clock,
   gamepad: Gamepad,
@@ -48,17 +47,11 @@ function sortBadgesLockedFirst(badges: BadgeProgress[]): BadgeProgress[] {
 export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
   const [showAll, setShowAll] = useState(false)
 
-  const { previewBadges, remainingBadges } = useMemo(() => {
-    const orderedBadges = sortBadgesLockedFirst(badges)
-    return {
-      previewBadges: orderedBadges.slice(0, PREVIEW_COUNT),
-      remainingBadges: orderedBadges.slice(PREVIEW_COUNT),
-    }
-  }, [badges])
-
+  const orderedBadges = useMemo(() => sortBadgesLockedFirst(badges), [badges])
+  const hasMore = orderedBadges.length > PREVIEW_COUNT
   const visibleBadges = showAll
-    ? [...previewBadges, ...remainingBadges]
-    : previewBadges
+    ? orderedBadges
+    : orderedBadges.slice(0, PREVIEW_COUNT)
   const unlockedCount = badges.filter((badge) => badge.unlocked).length
 
   const toggleShowAll = () => {
@@ -67,7 +60,7 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
   }
 
   return (
-    <PixelCard variant="purple" padding="md" className="sm:p-5">
+    <PixelCard padding="md">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-pixel text-sm uppercase leading-relaxed tracking-wide text-accent-yellow sm:text-base">
@@ -84,7 +77,7 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
 
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {visibleBadges.map((badge) => {
-          const Icon = BADGE_ICONS[badge.icon] ?? Trophy
+          const Icon = BADGE_ICONS[badge.icon]
           const percent = Math.round(badge.progress * 100)
           const statusLabel = badge.unlocked ? 'Unlocked' : 'Locked'
 
@@ -97,27 +90,30 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
               className="group relative list-none rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-yellow"
             >
               <div
-                className={[
+                className={cx(
                   'flex h-full flex-col rounded-xl border p-3 transition-colors',
                   badge.unlocked
                     ? 'border-accent-green/55 bg-accent-green/[0.06]'
                     : 'border-line bg-bg-main/70',
-                ].join(' ')}
+                )}
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${RARITY_TONES[badge.rarity]}`}
+                    className={cx(
+                      'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border',
+                      RARITY_TONES[badge.rarity],
+                    )}
                   >
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p
-                      className={[
+                      className={cx(
                         'break-words font-pixel text-[11px] uppercase leading-relaxed tracking-wide',
                         badge.unlocked
                           ? 'text-logo-yellow'
                           : 'text-text-dim',
-                      ].join(' ')}
+                      )}
                     >
                       {badge.name}
                     </p>
@@ -140,9 +136,10 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
                   </div>
                   <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-bg-main">
                     <div
-                      className={`h-full rounded-full ${
-                        badge.unlocked ? 'bg-accent-green' : 'bg-bronze'
-                      }`}
+                      className={cx(
+                        'h-full rounded-full',
+                        badge.unlocked ? 'bg-accent-green' : 'bg-bronze',
+                      )}
                       style={{ width: `${percent}%` }}
                     />
                   </div>
@@ -168,7 +165,7 @@ export function BadgesShowcase({ badges }: BadgesShowcaseProps) {
         })}
       </ul>
 
-      {remainingBadges.length > 0 ? (
+      {hasMore ? (
         <div className="mt-4 flex justify-center">
           <PixelButton
             variant="secondary"

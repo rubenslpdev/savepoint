@@ -90,7 +90,7 @@ export function LevelUpToast({
         notification.levelUp ? (
           <motion.div
             key={`level-up-${notification.id}`}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-pixel-outline/80 p-4"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-bg-main/80 p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -143,7 +143,7 @@ export function LevelUpToast({
               role="dialog"
               aria-modal="true"
               aria-labelledby="level-up-title"
-              className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface-purple p-5 text-center shadow-pixel-lg sm:p-7"
+              className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-line bg-bg-content p-5 text-center shadow-pixel-lg sm:p-7"
               initial={{ opacity: 0, scale: 0.82, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 10 }}
@@ -162,7 +162,7 @@ export function LevelUpToast({
                 <p className="font-pixel text-[12px] uppercase leading-relaxed text-text-main sm:text-sm">
                   LVL {notification.previousLevel} → LVL {notification.newLevel}
                 </p>
-                <p className="mt-2 font-pixel text-[12px] uppercase leading-relaxed text-accent-coral sm:text-[12px]">
+                <p className="mt-2 font-pixel text-[12px] uppercase leading-relaxed text-logo-yellow">
                   {notification.newRankTitle}
                 </p>
               </div>
@@ -224,7 +224,7 @@ export function LevelUpToast({
                   onDismiss()
                 }}
                 aria-label="Dismiss XP notification"
-                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line bg-surface-purple text-text-main hover:bg-accent-red hover:text-pixel-outline"
+                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line bg-bg-content text-text-main hover:bg-accent-red hover:text-bg-main"
               >
                 <Close className="h-4 w-4" aria-hidden="true" />
               </button>

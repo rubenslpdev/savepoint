@@ -1,48 +1,23 @@
-import { DEFAULT_PROFILE_ID, MOCK_PROFILES } from '../data/mockGames'
-import { GENRES, PLATFORMS } from '../types/game'
+import { DEFAULT_PROFILE } from '../data/mockGames'
+import { GENRES, HEART_RATING_VALUES, PLATFORMS } from '../types/game'
 import type { Game, Genre, HeartRating, Platform } from '../types/game'
 
-export const STORAGE_KEY = 'savepoint:v1:state'
-export const DEFAULT_SFX_ENABLED = true
+const STORAGE_KEY = 'savepoint:v1:state'
+const DEFAULT_SFX_ENABLED = true
 
 export interface SavePointState {
-  activeProfileId: string
-  gamesByProfile: Record<string, Game[]>
+  games: Game[]
   sfxEnabled: boolean
 }
 
 function cloneGame(game: Game): Game {
-  const copy: Game = {
-    id: game.id,
-    title: game.title,
-    coverUrl: game.coverUrl,
-    developer: game.developer,
-    releaseYear: game.releaseYear,
-    genres: [...game.genres],
-    platform: game.platform,
-    hoursPlayed: game.hoursPlayed,
-    rating: game.rating,
-    completed100Percent: game.completed100Percent,
-    completionDate: game.completionDate,
-  }
-  if (game.review !== undefined) copy.review = game.review
-  return copy
-}
-
-function cloneGames(games: readonly Game[]): Game[] {
-  return games.map(cloneGame)
+  return { ...game, genres: [...game.genres] }
 }
 
 /** Fresh, mutable copy of the initial mock dataset. */
-export function createDefaultState(): SavePointState {
-  const gamesByProfile: Record<string, Game[]> = {}
-  for (const profile of MOCK_PROFILES) {
-    gamesByProfile[profile.id] = cloneGames(profile.games)
-  }
-
+function createDefaultState(): SavePointState {
   return {
-    activeProfileId: DEFAULT_PROFILE_ID,
-    gamesByProfile,
+    games: DEFAULT_PROFILE.games.map(cloneGame),
     sfxEnabled: DEFAULT_SFX_ENABLED,
   }
 }
@@ -77,8 +52,8 @@ function isHeartRating(value: unknown): value is HeartRating {
   return (
     typeof value === 'number' &&
     Number.isInteger(value) &&
-    value >= 1 &&
-    value <= 5
+    value >= HEART_RATING_VALUES[0] &&
+    value <= HEART_RATING_VALUES[HEART_RATING_VALUES.length - 1]
   )
 }
 
@@ -143,36 +118,38 @@ function normalizeGame(value: unknown): Game | null {
   return game
 }
 
+function readStoredGames(value: unknown): Game[] | null {
+  if (!Array.isArray(value)) return null
+
+  const normalized = value
+    .map(normalizeGame)
+    .filter((game): game is Game => game !== null)
+
+  // Corrupt non-empty lists fall back to defaults instead of silently wiping data.
+  if (value.length > 0 && normalized.length === 0) return null
+  return normalized
+}
+
+function readGamesFromState(value: Record<string, unknown>): Game[] | null {
+  const currentGames = readStoredGames(value.games)
+  if (currentGames) return currentGames
+
+  // Migrate data saved before multi-profile support was removed.
+  if (!isRecord(value.gamesByProfile)) return null
+  return readStoredGames(value.gamesByProfile[DEFAULT_PROFILE.id])
+}
+
 function normalizeState(value: unknown): SavePointState {
   const defaults = createDefaultState()
   if (!isRecord(value)) return defaults
 
-  const activeProfileId = DEFAULT_PROFILE_ID
-
-  const gamesByProfile: Record<string, Game[]> = { ...defaults.gamesByProfile }
-
-  if (isRecord(value.gamesByProfile)) {
-    for (const profile of MOCK_PROFILES) {
-      const storedGames = value.gamesByProfile[profile.id]
-      if (!Array.isArray(storedGames)) continue
-
-      const normalized = storedGames
-        .map(normalizeGame)
-        .filter((game): game is Game => game !== null)
-
-      // Corrupt non-empty lists fall back to defaults instead of silently wiping data.
-      if (storedGames.length > 0 && normalized.length === 0) continue
-
-      gamesByProfile[profile.id] = normalized
-    }
-  }
-
+  const games = readGamesFromState(value) ?? defaults.games
   const sfxEnabled =
     typeof value.sfxEnabled === 'boolean'
       ? value.sfxEnabled
       : defaults.sfxEnabled
 
-  return { activeProfileId, gamesByProfile, sfxEnabled }
+  return { games, sfxEnabled }
 }
 
 /** Load persisted state from localStorage, falling back to defaults on any error. */
@@ -199,24 +176,5 @@ export function saveState(state: SavePointState): boolean {
     return true
   } catch {
     return false
-  }
-}
-
-/** Restore the initial mock state and persist it to localStorage. */
-export function resetToDefaults(): SavePointState {
-  const defaults = createDefaultState()
-  saveState(defaults)
-  return defaults
-}
-
-/** Remove the persisted key so the next load starts from mock defaults. */
-export function clearStoredState(): void {
-  const storage = getStorage()
-  if (!storage) return
-
-  try {
-    storage.removeItem(STORAGE_KEY)
-  } catch {
-    // Storage can be unavailable in private browsing contexts.
   }
 }

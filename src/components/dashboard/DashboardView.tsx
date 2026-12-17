@@ -20,9 +20,10 @@ export function DashboardView({ profile }: DashboardViewProps) {
   const { kpis, genreHours, yearlyCompletions, monthlyCompletions, badges } =
     useMemo(() => {
       const games = profile.games
+      const genreHours = getHoursByGenre(games)
       return {
-        kpis: getDashboardKPIs(games),
-        genreHours: getHoursByGenre(games),
+        kpis: getDashboardKPIs(games, genreHours),
+        genreHours,
         yearlyCompletions: getCompletionsByYear(games),
         monthlyCompletions: getCompletionsByMonth(games),
         badges: evaluateBadges(games),

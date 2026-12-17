@@ -14,10 +14,6 @@ export function setSfxEnabled(enabled: boolean): void {
   }
 }
 
-export function isSfxEnabled(): boolean {
-  return sfxEnabled
-}
-
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null
 

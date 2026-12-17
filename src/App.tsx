@@ -68,19 +68,15 @@ function App() {
     })
   }
 
-  const openNewGame = () => {
+  const openGameModal = (game: Game | null) => {
     setNotification(null)
-    setEditingGame(null)
+    setEditingGame(game)
+    setNewGameOpen(game === null)
     setModalSession((session) => session + 1)
-    setNewGameOpen(true)
   }
 
-  const openEditGame = (game: Game) => {
-    setNotification(null)
-    setNewGameOpen(false)
-    setEditingGame(game)
-    setModalSession((session) => session + 1)
-  }
+  const openNewGame = () => openGameModal(null)
+  const openEditGame = (game: Game) => openGameModal(game)
 
   const closeGameModal = () => {
     setNewGameOpen(false)
@@ -118,7 +114,6 @@ function App() {
               <DashboardView profile={activeProfile} />
             ) : (
               <BacklogView
-                key={activeProfile.id}
                 profile={activeProfile}
                 onEditGame={openEditGame}
               />

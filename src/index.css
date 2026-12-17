@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Local font files (also linked from Google Fonts in index.html) */
+/* Self-hosted pixel and monospace fonts */
 @font-face {
   font-family: "Press Start 2P";
   src: url("./assets/fonts/Press_Start_2P/PressStart2P-Regular.ttf") format("truetype");
@@ -74,22 +74,16 @@
 }
 
 @theme {
-  /* Reference palette: deep navy UI with warm gold and sage accents */
+  /* Deep navy UI with warm gold and sage accents */
   --color-bg-main: #121826;
   --color-bg-content: #1e2f3f;
-  --color-bg-grid: #1b2635;
-
-  --color-surface-purple: #1e2f3f;
   --color-surface-teal: #1e3d40;
-  --color-surface-light: #1e3d40;
   --color-surface-dark: #453f30;
 
   --color-logo-yellow: #d5ba7c;
   --color-accent-yellow: #f2bd49;
   --color-accent-green: #4db18b;
-  --color-logo-gray: #1e2f3f;
   --color-accent-red: #e96a55;
-  --color-accent-coral: #d5ba7c;
   --color-text-main: #e8e6df;
   --color-text-dim: #838f9d;
 
@@ -97,24 +91,18 @@
   --color-line: #2a3a4c;
   --color-line-strong: #3a4d61;
 
-  --color-pixel-outline: #121826;
-
   /* Typography */
   --font-pixel: "Silkscreen", "Press Start 2P", monospace;
-  --font-display: "Silkscreen", "Press Start 2P", monospace;
   --font-body: "JetBrains Mono", "Space Mono", monospace;
 
   /* Soft elevation instead of hard pixel shadows */
   --shadow-pixel-sm: 0 1px 2px rgba(5, 8, 14, 0.45);
   --shadow-pixel: 0 14px 30px -18px rgba(5, 8, 14, 0.75);
   --shadow-pixel-lg: 0 24px 50px -24px rgba(5, 8, 14, 0.85);
-  --shadow-pixel-outline: 0 0 0 1px var(--color-line), 0 14px 30px -18px rgba(5, 8, 14, 0.75);
 
   /* Stepped 16-bit animations */
   --animate-pixel-bob: pixel-bob 0.9s steps(4) infinite;
   --animate-pixel-blink: pixel-blink 1s steps(4) infinite;
-  --animate-pixel-pop: pixel-pop 0.3s steps(6) both;
-  --animate-pixel-shake: pixel-shake 0.3s steps(6) 1;
 }
 
 @keyframes pixel-bob {
@@ -138,30 +126,6 @@
   }
 }
 
-@keyframes pixel-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pixel-shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-4px);
-  }
-  75% {
-    transform: translateX(4px);
-  }
-}
-
 @utility pixelated {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -174,25 +138,6 @@
     linear-gradient(to bottom, rgba(42, 58, 76, 0.45) 1px, transparent 1px);
   background-size: 45px 45px;
   background-position: center top;
-}
-
-@utility pixel-press {
-  transition:
-    transform 75ms steps(2),
-    box-shadow 75ms steps(2);
-}
-
-@utility pixel-press-active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
-}
-
-@utility animate-steps-4 {
-  animation-timing-function: steps(4);
-}
-
-@utility animate-steps-6 {
-  animation-timing-function: steps(6);
 }
 
 @layer base {
@@ -230,7 +175,7 @@
 
   ::selection {
     background-color: var(--color-accent-yellow);
-    color: var(--color-pixel-outline);
+    color: var(--color-bg-main);
   }
 
   :focus-visible {

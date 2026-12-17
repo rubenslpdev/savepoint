@@ -1,19 +1,18 @@
 import type { HTMLAttributes } from 'react'
+import { cx } from '../../utils/cx'
 
-export type PixelCardVariant = 'purple' | 'teal' | 'light' | 'dark'
+export type PixelCardVariant = 'purple' | 'dark'
 export type PixelCardPadding = 'none' | 'sm' | 'md' | 'lg'
 
 export interface PixelCardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: PixelCardVariant
   padding?: PixelCardPadding
-  /** Adds a subtle stepped entrance animation. */
-  animated?: boolean
+  /** Border utility classes. Defaults to a 1px neutral border. */
+  borderClassName?: string
 }
 
 const VARIANT_CLASSES: Record<PixelCardVariant, string> = {
-  purple: 'bg-surface-purple text-text-main',
-  teal: 'bg-surface-purple text-text-main',
-  light: 'bg-surface-light text-text-main',
+  purple: 'bg-bg-content text-text-main',
   dark: 'bg-bg-main text-text-main',
 }
 
@@ -24,26 +23,27 @@ const PADDING_CLASSES: Record<PixelCardPadding, string> = {
   lg: 'p-5 sm:p-7',
 }
 
+const BASE_CLASSES = 'rounded-2xl shadow-pixel'
+
 export function PixelCard({
   variant = 'purple',
   padding = 'md',
-  animated = false,
+  borderClassName = 'border border-line',
   className = '',
   children,
   ...props
 }: PixelCardProps) {
-  const classes = [
-    'rounded-2xl border border-line shadow-pixel',
-    VARIANT_CLASSES[variant],
-    PADDING_CLASSES[padding],
-    animated ? 'animate-pixel-pop' : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ')
-
   return (
-    <div className={classes} {...props}>
+    <div
+      className={cx(
+        BASE_CLASSES,
+        borderClassName,
+        VARIANT_CLASSES[variant],
+        PADDING_CLASSES[padding],
+        className,
+      )}
+      {...props}
+    >
       {children}
     </div>
   )

@@ -4,6 +4,8 @@ import { playClick } from '../../utils/sound'
 import { PixelButton, PixelCard } from '../ui'
 import {
   EMPTY_BACKLOG_FILTERS,
+  filterGames,
+  hasActiveFilters,
   type BacklogFilters,
 } from './backlogFilters'
 import { FilterBar } from './FilterBar'
@@ -19,42 +21,16 @@ export function BacklogView({ profile, onEditGame }: BacklogViewProps) {
   const [filters, setFilters] = useState<BacklogFilters>(EMPTY_BACKLOG_FILTERS)
   const [selectedGame, setSelectedGame] = useState<Game | null>(null)
 
-  const filteredGames = useMemo(() => {
-    const query = filters.search.trim().toLowerCase()
+  const filteredGames = useMemo(
+    () => filterGames(profile.games, filters),
+    [profile.games, filters],
+  )
 
-    return profile.games.filter((game) => {
-      if (filters.genre !== 'all' && !game.genres.includes(filters.genre)) {
-        return false
-      }
-      if (filters.platform !== 'all' && game.platform !== filters.platform) {
-        return false
-      }
-      if (filters.only100Percent && !game.completed100Percent) {
-        return false
-      }
-      if (query) {
-        const haystack = [
-          game.title,
-          game.developer,
-          game.platform,
-          ...game.genres,
-          game.review ?? '',
-        ]
-          .join(' ')
-          .toLowerCase()
-        if (!haystack.includes(query)) return false
-      }
-      return true
-    })
-  }, [profile.games, filters])
-
-  const hasActiveFilters =
-    filters.search.trim() !== '' ||
-    filters.genre !== 'all' ||
-    filters.platform !== 'all' ||
-    filters.only100Percent
+  const hasGames = profile.games.length > 0
+  const hasFilters = hasActiveFilters(filters)
 
   const clearFilters = () => {
+    playClick()
     setFilters(EMPTY_BACKLOG_FILTERS)
   }
 
@@ -71,18 +47,16 @@ export function BacklogView({ profile, onEditGame }: BacklogViewProps) {
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="font-pixel text-[12px] uppercase leading-relaxed tracking-[0.16em] text-accent-green">
-            Backlog
-          </p>
-          <h2 className="mt-2 font-pixel text-lg leading-relaxed tracking-wide text-accent-yellow sm:text-xl">
-            Completed Games Library
-          </h2>
-          <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-text-dim">
-            {profile.tagline}
-          </p>
-        </div>
+      <div>
+        <p className="font-pixel text-[12px] uppercase leading-relaxed tracking-[0.16em] text-accent-green">
+          Backlog
+        </p>
+        <h2 className="mt-2 font-pixel text-lg leading-relaxed tracking-wide text-accent-yellow sm:text-xl">
+          Completed Games Library
+        </h2>
+        <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-text-dim">
+          {profile.tagline}
+        </p>
       </div>
 
       <FilterBar
@@ -109,23 +83,15 @@ export function BacklogView({ profile, onEditGame }: BacklogViewProps) {
           className="flex flex-col items-center gap-4 py-10 text-center"
         >
           <p className="font-pixel text-lg uppercase leading-relaxed text-accent-yellow sm:text-xl">
-            {profile.games.length === 0
-              ? 'No Completed Games Yet'
-              : 'No Games Match Your Filters'}
+            {hasGames ? 'No Games Match Your Filters' : 'No Completed Games Yet'}
           </p>
           <p className="max-w-md font-body text-sm leading-relaxed text-text-dim">
-            {profile.games.length === 0
-              ? 'Add your first completed game with the + New Game button to start your backlog.'
-              : 'Try a different search term, adjust the genre or platform filter, or clear all active filters.'}
+            {hasGames
+              ? 'Try a different search term, adjust the genre or platform filter, or clear all active filters.'
+              : 'Add your first completed game with the + New Game button to start your backlog.'}
           </p>
-          {hasActiveFilters ? (
-            <PixelButton
-              variant="primary"
-              onClick={() => {
-                playClick()
-                clearFilters()
-              }}
-            >
+          {hasFilters ? (
+            <PixelButton variant="primary" onClick={clearFilters}>
               Clear Filters
             </PixelButton>
           ) : null}

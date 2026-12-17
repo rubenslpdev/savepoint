@@ -1,6 +1,7 @@
-import type { ComponentType, SVGProps } from 'react'
 import { BookOpen, Gamepad, Hourglass, Trophy } from 'pixelarticons/react'
 import type { DashboardKPIs } from '../../types/game'
+import type { IconComponent } from '../../types/ui'
+import { cx } from '../../utils/cx'
 import { PixelCard } from '../ui'
 
 export interface KpiGridProps {
@@ -11,7 +12,7 @@ interface KpiItem {
   label: string
   value: string
   helper: string
-  icon: ComponentType<SVGProps<SVGSVGElement>>
+  icon: IconComponent
   iconTone: string
 }
 
@@ -71,10 +72,11 @@ export function KpiGrid({ kpis }: KpiGridProps) {
               key={label}
               variant="dark"
               padding="none"
-              className="flex flex-col gap-3 border-2 p-4"
+              borderClassName="border-2 border-line"
+              className="flex flex-col gap-3 p-4"
             >
               <div className="flex items-start justify-between gap-2">
-                <p className="font-pixel text-[12px] uppercase leading-relaxed tracking-wide text-text-dim sm:text-[12px]">
+                <p className="font-pixel text-[12px] uppercase leading-relaxed tracking-wide text-text-dim">
                   {label}
                 </p>
                 <span
@@ -86,12 +88,12 @@ export function KpiGrid({ kpis }: KpiGridProps) {
 
               <div className="mt-auto">
                 <p
-                  className={[
+                  className={cx(
                     'break-words font-pixel leading-none text-accent-yellow',
                     isLongValue
                       ? 'text-base leading-relaxed sm:text-lg'
                       : 'text-2xl sm:text-3xl',
-                  ].join(' ')}
+                  )}
                 >
                   {value}
                 </p>

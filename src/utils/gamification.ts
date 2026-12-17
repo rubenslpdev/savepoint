@@ -17,8 +17,8 @@ export const XP_RULES = {
   completion100Bonus: 200,
 } as const
 
-const HOURS_PER_LEVEL_BASE = 500
-const HOURS_PER_LEVEL_STEP = 100
+const XP_PER_LEVEL_BASE = 500
+const XP_PER_LEVEL_STEP = 100
 
 const MONTH_LABELS = [
   'Jan',
@@ -35,10 +35,15 @@ const MONTH_LABELS = [
   'Dec',
 ] as const
 
-/** Clamp an arbitrary number to a finite, non-negative value. */
-function sanitizeHours(hours: number): number {
+/** Clamp an arbitrary hours value to a finite, non-negative number. */
+function getSafeHours(hours: number): number {
   if (!Number.isFinite(hours) || hours < 0) return 0
-  return Math.floor(hours)
+  return hours
+}
+
+/** Round an hours total to one decimal place. */
+function roundHours(hours: number): number {
+  return Math.round(hours * 10) / 10
 }
 
 /**
@@ -49,7 +54,8 @@ export function calculateGameXP(
   game: Pick<Game, 'hoursPlayed' | 'completed100Percent'>,
 ): XPBreakdown {
   const baseXP = XP_RULES.baseGame
-  const hoursBonus = sanitizeHours(game.hoursPlayed) * XP_RULES.hoursBonusPerHour
+  const hoursBonus =
+    Math.floor(getSafeHours(game.hoursPlayed)) * XP_RULES.hoursBonusPerHour
   const completion100Bonus = game.completed100Percent
     ? XP_RULES.completion100Bonus
     : 0
@@ -71,17 +77,17 @@ export function calculateTotalXP(games: readonly Game[]): number {
  * XP required to advance from `level` to `level + 1`.
  * Level 1 → 2 costs 500 XP, then each step grows by 100 XP.
  */
-export function getXPForNextLevel(level: number): number {
+function getXPForNextLevel(level: number): number {
   const safeLevel = Math.max(1, Math.floor(level))
-  return HOURS_PER_LEVEL_BASE + (safeLevel - 1) * HOURS_PER_LEVEL_STEP
+  return XP_PER_LEVEL_BASE + (safeLevel - 1) * XP_PER_LEVEL_STEP
 }
 
 /** Cumulative total XP required to reach the start of the given level. */
-export function getXPForLevel(level: number): number {
+function getXPForLevel(level: number): number {
   const completedLevels = Math.max(0, Math.floor(level) - 1)
   return (
-    HOURS_PER_LEVEL_BASE * completedLevels +
-    (HOURS_PER_LEVEL_STEP * completedLevels * (completedLevels - 1)) / 2
+    XP_PER_LEVEL_BASE * completedLevels +
+    (XP_PER_LEVEL_STEP * completedLevels * (completedLevels - 1)) / 2
   )
 }
 
@@ -110,7 +116,7 @@ const RANK_TITLES: ReadonlyArray<{ minLevel: number; title: string }> = [
 ]
 
 /** Rank title associated with a level. */
-export function getRankTitle(level: number): string {
+function getRankTitle(level: number): string {
   const safeLevel = Math.max(1, Math.floor(level))
   const rank = RANK_TITLES.find(({ minLevel }) => safeLevel >= minLevel)
   return rank?.title ?? 'Rookie Player'
@@ -140,12 +146,12 @@ export function getLevelProgress(totalXP: number): LevelProgress {
 }
 
 /** Total hours played across all games, rounded to one decimal. */
-export function getTotalHours(games: readonly Game[]): number {
+function getTotalHours(games: readonly Game[]): number {
   const total = games.reduce(
-    (sum, game) => sum + (Number.isFinite(game.hoursPlayed) ? Math.max(0, game.hoursPlayed) : 0),
+    (sum, game) => sum + getSafeHours(game.hoursPlayed),
     0,
   )
-  return Math.round(total * 10) / 10
+  return roundHours(total)
 }
 
 /** Hours played grouped by genre (a game with multiple genres counts toward each). */
@@ -153,9 +159,7 @@ export function getHoursByGenre(games: readonly Game[]): GenreHoursDatum[] {
   const byGenre = new Map<Genre, { hours: number; games: number }>()
 
   for (const game of games) {
-    const hours = Number.isFinite(game.hoursPlayed)
-      ? Math.max(0, game.hoursPlayed)
-      : 0
+    const hours = getSafeHours(game.hoursPlayed)
     for (const genre of game.genres) {
       const entry = byGenre.get(genre) ?? { hours: 0, games: 0 }
       entry.hours += hours
@@ -167,7 +171,7 @@ export function getHoursByGenre(games: readonly Game[]): GenreHoursDatum[] {
   return [...byGenre.entries()]
     .map(([genre, { hours, games: gameCount }]) => ({
       genre,
-      hours: Math.round(hours * 10) / 10,
+      hours: roundHours(hours),
       games: gameCount,
     }))
     .sort((a, b) => b.hours - a.hours || a.genre.localeCompare(b.genre))
@@ -177,8 +181,7 @@ export function getHoursByGenre(games: readonly Game[]): GenreHoursDatum[] {
  * Favorite genre by total hours played. Ties break by game count, then
  * alphabetically for deterministic results.
  */
-export function getFavoriteGenre(games: readonly Game[]): Genre | null {
-  const series = getHoursByGenre(games)
+function pickFavoriteGenre(series: readonly GenreHoursDatum[]): Genre | null {
   if (series.length === 0) return null
 
   const sorted = [...series].sort(
@@ -201,9 +204,7 @@ export function getCompletionsByYear(
     if (!date) continue
     const entry = byYear.get(date.year) ?? { count: 0, hours: 0 }
     entry.count += 1
-    entry.hours += Number.isFinite(game.hoursPlayed)
-      ? Math.max(0, game.hoursPlayed)
-      : 0
+    entry.hours += getSafeHours(game.hoursPlayed)
     byYear.set(date.year, entry)
   }
 
@@ -211,7 +212,7 @@ export function getCompletionsByYear(
     .map(([year, { count, hours }]) => ({
       year,
       count,
-      hours: Math.round(hours * 10) / 10,
+      hours: roundHours(hours),
     }))
     .sort((a, b) => a.year - b.year)
 }
@@ -233,23 +234,23 @@ export function getCompletionsByMonth(
     if (!date) continue
     if (year !== undefined && date.year !== year) continue
     counts[date.monthIndex] += 1
-    hours[date.monthIndex] += Number.isFinite(game.hoursPlayed)
-      ? Math.max(0, game.hoursPlayed)
-      : 0
+    hours[date.monthIndex] += getSafeHours(game.hoursPlayed)
   }
 
   return MONTH_LABELS.map((month, monthIndex) => ({
     month,
     monthIndex,
     count: counts[monthIndex],
-    hours: Math.round(hours[monthIndex] * 10) / 10,
+    hours: roundHours(hours[monthIndex]),
   }))
 }
 
 /** Aggregate KPI metrics for the dashboard. */
-export function getDashboardKPIs(games: readonly Game[]): DashboardKPIs {
-  const genreSeries = getHoursByGenre(games)
-  const favoriteGenre = getFavoriteGenre(games)
+export function getDashboardKPIs(
+  games: readonly Game[],
+  genreSeries: readonly GenreHoursDatum[] = getHoursByGenre(games),
+): DashboardKPIs {
+  const favoriteGenre = pickFavoriteGenre(genreSeries)
   const favoriteEntry = genreSeries.find(
     (entry) => entry.genre === favoriteGenre,
   )
@@ -265,7 +266,7 @@ export function getDashboardKPIs(games: readonly Game[]): DashboardKPIs {
 }
 
 /** Badge catalog: 8 unlockable achievements with requirement copy. */
-export const BADGES: readonly Badge[] = [
+const BADGES: readonly Badge[] = [
   {
     id: 'press-start',
     name: 'Press Start',
@@ -356,67 +357,59 @@ export function evaluateBadges(games: readonly Game[]): BadgeProgress[] {
     games.map((game) => Math.floor(game.releaseYear / 10) * 10),
   ).size
 
-  const results: Record<
+  const metrics: Record<
     string,
-    { current: number; target: number; unlocked: boolean; text: string }
+    { current: number; target: number; text: string }
   > = {
     'press-start': {
       current: totalGames,
       target: 1,
-      unlocked: totalGames >= 1,
       text: `${totalGames} / 1 game`,
     },
     'rpg-marathonist': {
       current: rpgHours,
       target: 100,
-      unlocked: rpgHours >= 100,
       text: `${formatNumber(Math.min(rpgHours, 100))} / 100 RPG hours`,
     },
     'century-club': {
       current: totalHours,
       target: 100,
-      unlocked: totalHours >= 100,
       text: `${formatNumber(Math.min(totalHours, 100))} / 100 total hours`,
     },
     eclectic: {
       current: genreCount,
       target: 4,
-      unlocked: genreCount >= 4,
       text: `${genreCount} / 4 genres`,
     },
     perfectionist: {
       current: perfectionistCount,
       target: 3,
-      unlocked: perfectionistCount >= 3,
       text: `${perfectionistCount} / 3 games at 100%`,
     },
     'zero-backlog': {
       current: totalGames,
       target: 10,
-      unlocked: totalGames >= 10,
       text: `${totalGames} / 10 games`,
     },
     'five-star-fan': {
       current: fiveHeartCount,
       target: 3,
-      unlocked: fiveHeartCount >= 3,
       text: `${fiveHeartCount} / 3 five-heart games`,
     },
     'time-traveler': {
       current: decades,
       target: 3,
-      unlocked: decades >= 3,
       text: `${decades} / 3 release decades`,
     },
   }
 
   return BADGES.map((badge) => {
-    const result = results[badge.id]
+    const { current, target, text } = metrics[badge.id]
     return {
       ...badge,
-      unlocked: result.unlocked,
-      progress: clampProgress(result.current, result.target),
-      progressText: result.text,
+      unlocked: current >= target,
+      progress: clampProgress(current, target),
+      progressText: text,
     }
   })
 }

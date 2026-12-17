@@ -1,4 +1,5 @@
-import type { HeartRating } from '../../types/game'
+import { HEART_RATING_VALUES, type HeartRating } from '../../types/game'
+import { cx } from '../../utils/cx'
 import { PixelHeart } from '../ui'
 
 export interface PixelHeartRatingProps {
@@ -15,18 +16,18 @@ export function PixelHeartRating({
   return (
     <span
       role="img"
-      aria-label={`${rating} out of 5 hearts`}
+      aria-label={`${rating} out of ${HEART_RATING_VALUES.length} hearts`}
       className="inline-flex items-center gap-0.5"
     >
-      {[1, 2, 3, 4, 5].map((value) => (
+      {HEART_RATING_VALUES.map((value) => (
         <PixelHeart
           key={value}
           filled={value <= rating}
-          className={[
+          className={cx(
             iconSize,
             'shrink-0',
             value <= rating ? 'text-accent-red' : 'text-line-strong',
-          ].join(' ')}
+          )}
         />
       ))}
     </span>

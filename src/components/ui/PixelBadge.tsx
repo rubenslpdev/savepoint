@@ -1,10 +1,10 @@
 import type { HTMLAttributes } from 'react'
+import { cx } from '../../utils/cx'
 
 export type PixelBadgeVariant =
   | 'yellow'
   | 'green'
-  | 'red'
-  | 'coral'
+  | 'gold'
   | 'teal'
   | 'purple'
   | 'gray'
@@ -12,15 +12,12 @@ export type PixelBadgeVariant =
 export interface PixelBadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: PixelBadgeVariant
   size?: 'sm' | 'md'
-  /** Dims and desaturates the badge for locked achievements. */
-  locked?: boolean
 }
 
 const VARIANT_CLASSES: Record<PixelBadgeVariant, string> = {
   yellow: 'border-accent-yellow/40 bg-accent-yellow/15 text-accent-yellow',
   green: 'border-accent-green/40 bg-accent-green/15 text-accent-green',
-  red: 'border-accent-red/40 bg-accent-red/15 text-accent-red',
-  coral: 'border-accent-coral/40 bg-accent-coral/15 text-accent-coral',
+  gold: 'border-logo-yellow/40 bg-logo-yellow/15 text-logo-yellow',
   teal: 'border-accent-green/30 bg-surface-teal text-accent-green',
   purple: 'border-line bg-bg-main text-text-main',
   gray: 'border-bronze/40 bg-surface-dark text-logo-yellow',
@@ -34,23 +31,20 @@ const SIZE_CLASSES = {
 export function PixelBadge({
   variant = 'yellow',
   size = 'md',
-  locked = false,
   className = '',
   children,
   ...props
 }: PixelBadgeProps) {
-  const classes = [
-    'inline-flex items-center gap-1 rounded-full border font-pixel uppercase leading-none tracking-wide',
-    VARIANT_CLASSES[variant],
-    SIZE_CLASSES[size],
-    locked ? 'opacity-50 grayscale' : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ')
-
   return (
-    <span className={classes} {...props}>
+    <span
+      className={cx(
+        'inline-flex items-center gap-1 rounded-full border font-pixel uppercase leading-none tracking-wide',
+        VARIANT_CLASSES[variant],
+        SIZE_CLASSES[size],
+        className,
+      )}
+      {...props}
+    >
       {children}
     </span>
   )

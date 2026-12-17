@@ -55,45 +55,6 @@ const COVER_PALETTES: readonly CoverPalette[] = [
   },
 ]
 
-interface AvatarPalette {
-  background: string
-  skin: string
-  hair: string
-  shirt: string
-  accent: string
-}
-
-const AVATAR_PALETTES: readonly AvatarPalette[] = [
-  {
-    background: '#1e3d40',
-    skin: '#d5ba7c',
-    hair: '#453f30',
-    shirt: '#1e2f3f',
-    accent: '#f2bd49',
-  },
-  {
-    background: '#1e2f3f',
-    skin: '#e8c9a0',
-    hair: '#937649',
-    shirt: '#453f30',
-    accent: '#4db18b',
-  },
-  {
-    background: '#453f30',
-    skin: '#c99a6b',
-    hair: '#121826',
-    shirt: '#1e3d40',
-    accent: '#e96a55',
-  },
-  {
-    background: '#1e2f3f',
-    skin: '#e0b58c',
-    hair: '#d5ba7c',
-    shirt: '#1e3d40',
-    accent: '#f2bd49',
-  },
-]
-
 function hashString(value: string): number {
   let hash = 2166136261
   for (let index = 0; index < value.length; index += 1) {
@@ -130,7 +91,7 @@ function truncateLabel(title: string, maxLength: number): string {
  * Deterministic, crisp pixel-art SVG cover used whenever remote cover art
  * fails to load. Returned as a data URI so it can be assigned to img.src.
  */
-export function getPixelCoverFallback(title: string): string {
+function getPixelCoverFallback(title: string): string {
   const hash = hashString(title)
   const palette = COVER_PALETTES[hash % COVER_PALETTES.length]
   const rng = createRng(hash)
@@ -206,53 +167,4 @@ export function getCoverFallbackHandler(
     image.dataset.fallbackApplied = 'true'
     image.src = getPixelCoverFallback(title)
   }
-}
-
-/** Deterministic medieval RPG portrait returned as an SVG data URI. */
-export function getPlayerAvatarDataUri(seed: string): string {
-  const hash = hashString(seed)
-  const palette = AVATAR_PALETTES[hash % AVATAR_PALETTES.length]
-  const hasHeadband = (hash & 1) === 0
-  const hasShades = (hash & 2) === 0
-
-  const headband = hasHeadband
-    ? `<rect x="5" y="6" width="10" height="1" fill="${palette.accent}"/>`
-    : ''
-  const eyes = hasShades
-    ? `<rect x="8" y="9" width="4" height="1" fill="${OUTLINE}"/>`
-    : [
-        `<rect x="8" y="9" width="1" height="2" fill="${OUTLINE}"/>`,
-        `<rect x="11" y="9" width="1" height="2" fill="${OUTLINE}"/>`,
-      ].join('')
-
-  const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges">`,
-    `<rect width="20" height="20" fill="${OUTLINE}"/>`,
-    `<rect x="1" y="1" width="18" height="18" fill="${palette.background}"/>`,
-    `<rect x="2" y="2" width="2" height="2" fill="${palette.accent}"/>`,
-    `<rect x="16" y="2" width="2" height="2" fill="${palette.accent}"/>`,
-    `<rect x="6" y="3" width="8" height="1" fill="${palette.hair}"/>`,
-    `<rect x="5" y="4" width="10" height="2" fill="${palette.hair}"/>`,
-    `<rect x="4" y="6" width="1" height="5" fill="${palette.hair}"/>`,
-    `<rect x="15" y="6" width="1" height="5" fill="${palette.hair}"/>`,
-    `<rect x="6" y="6" width="8" height="1" fill="${palette.hair}"/>`,
-    `${headband}`,
-    `<rect x="6" y="7" width="8" height="6" fill="${palette.skin}"/>`,
-    `<rect x="5" y="8" width="1" height="3" fill="${palette.skin}"/>`,
-    `<rect x="14" y="8" width="1" height="3" fill="${palette.skin}"/>`,
-    `${eyes}`,
-    `<rect x="9" y="11" width="2" height="1" fill="${palette.hair}"/>`,
-    `<rect x="9" y="13" width="2" height="1" fill="${palette.skin}"/>`,
-    `<rect x="3" y="14" width="14" height="4" fill="${palette.shirt}"/>`,
-    `<rect x="2" y="14" width="2" height="2" fill="${palette.accent}"/>`,
-    `<rect x="16" y="14" width="2" height="2" fill="${palette.accent}"/>`,
-    `<rect x="4" y="15" width="12" height="1" fill="${OUTLINE}"/>`,
-    `<rect x="9" y="15" width="2" height="2" fill="${palette.accent}"/>`,
-    `<rect x="6" y="17" width="8" height="1" fill="${OUTLINE}"/>`,
-    `<rect x="3" y="18" width="14" height="1" fill="${OUTLINE}"/>`,
-    `<rect x="8" y="4" width="4" height="1" fill="${palette.accent}" opacity="0.55"/>`,
-    `</svg>`,
-  ].join('')
-
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 }

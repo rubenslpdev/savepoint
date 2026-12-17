@@ -1,8 +1,8 @@
 import { Trophy } from 'pixelarticons/react'
 import type { Game } from '../../types/game'
-import { calculateGameXP } from '../../utils/gamification'
-import { getCoverFallbackHandler } from '../../utils/pixelArt'
-import { PixelBadge, PixelButton, PixelModal } from '../ui'
+import { calculateGameXP, XP_RULES } from '../../utils/gamification'
+import { cx } from '../../utils/cx'
+import { CoverImage, PixelBadge, PixelButton, PixelModal } from '../ui'
 import { PixelHeartRating } from './PixelHeartRating'
 
 export interface GameDetailModalProps {
@@ -22,6 +22,49 @@ function formatCompletionDate(value: string): string {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(date)
+}
+
+function DetailItem({
+  label,
+  value,
+  valueClassName,
+}: {
+  label: string
+  value: string | number
+  valueClassName: string
+}) {
+  return (
+    <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
+      <dt className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
+        {label}
+      </dt>
+      <dd className={cx('mt-1.5', valueClassName)}>{value}</dd>
+    </div>
+  )
+}
+
+function XpBreakdownItem({
+  label,
+  value,
+  valueClassName,
+  helper,
+}: {
+  label: string
+  value: string
+  valueClassName: string
+  helper: string
+}) {
+  return (
+    <div className="rounded-lg border border-line bg-bg-main/60 p-3">
+      <p className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
+        {label}
+      </p>
+      <p className={cx('mt-1.5 font-pixel text-sm', valueClassName)}>
+        {value}
+      </p>
+      <p className="mt-1 font-body text-[12px] text-text-dim">{helper}</p>
+    </div>
+  )
 }
 
 export function GameDetailModal({
@@ -50,12 +93,7 @@ export function GameDetailModal({
           <div className="grid gap-5 sm:grid-cols-[160px_minmax(0,1fr)] md:grid-cols-[190px_minmax(0,1fr)]">
             <div>
               <div className="mx-auto aspect-[2/3] w-full max-w-[200px] overflow-hidden rounded-lg border border-line bg-bg-main shadow-pixel sm:mx-0">
-                <img
-                  src={game.coverUrl}
-                  alt={`${game.title} cover art`}
-                  onError={getCoverFallbackHandler(game.title)}
-                  className="h-full w-full object-cover"
-                />
+                <CoverImage title={game.title} src={game.coverUrl} />
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-2 sm:justify-start">
                 <PixelBadge variant="teal">{game.platform}</PixelBadge>
@@ -79,38 +117,26 @@ export function GameDetailModal({
               </div>
 
               <dl className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-                <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
-                  <dt className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
-                    Release Year
-                  </dt>
-                  <dd className="mt-1.5 font-pixel text-[12px] text-accent-yellow">
-                    {game.releaseYear}
-                  </dd>
-                </div>
-                <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
-                  <dt className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
-                    Developer
-                  </dt>
-                  <dd className="mt-1.5 break-words font-body text-sm font-bold text-text-main">
-                    {game.developer}
-                  </dd>
-                </div>
-                <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
-                  <dt className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
-                    Hours Played
-                  </dt>
-                  <dd className="mt-1.5 font-pixel text-[12px] text-accent-green">
-                    {game.hoursPlayed}h
-                  </dd>
-                </div>
-                <div className="rounded-lg border border-line bg-bg-main/60 p-2.5">
-                  <dt className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
-                    Completed On
-                  </dt>
-                  <dd className="mt-1.5 font-body text-sm font-bold text-text-main">
-                    {formatCompletionDate(game.completionDate)}
-                  </dd>
-                </div>
+                <DetailItem
+                  label="Release Year"
+                  value={game.releaseYear}
+                  valueClassName="font-pixel text-[12px] text-accent-yellow"
+                />
+                <DetailItem
+                  label="Developer"
+                  value={game.developer}
+                  valueClassName="break-words font-body text-sm font-bold text-text-main"
+                />
+                <DetailItem
+                  label="Hours Played"
+                  value={`${game.hoursPlayed}h`}
+                  valueClassName="font-pixel text-[12px] text-accent-green"
+                />
+                <DetailItem
+                  label="Completed On"
+                  value={formatCompletionDate(game.completionDate)}
+                  valueClassName="font-body text-sm font-bold text-text-main"
+                />
               </dl>
 
               <div>
@@ -119,7 +145,7 @@ export function GameDetailModal({
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {game.genres.map((genre) => (
-                    <PixelBadge key={genre} variant="coral" size="sm">
+                    <PixelBadge key={genre} variant="gold" size="sm">
                       {genre}
                     </PixelBadge>
                   ))}
@@ -147,48 +173,32 @@ export function GameDetailModal({
               XP Earned Breakdown
             </h3>
             <div className="mt-3 grid gap-2 sm:grid-cols-3">
-              <div className="rounded-lg border border-line bg-bg-main/60 p-3">
-                <p className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
-                  Base XP
-                </p>
-                <p className="mt-1.5 font-pixel text-sm text-accent-green">
-                  +{xp.baseXP} XP
-                </p>
-                <p className="mt-1 font-body text-[12px] text-text-dim">
-                  Game completed
-                </p>
-              </div>
-              <div className="rounded-lg border border-line bg-bg-main/60 p-3">
-                <p className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
-                  Hours Bonus
-                </p>
-                <p className="mt-1.5 font-pixel text-sm text-accent-yellow">
-                  +{xp.hoursBonus} XP
-                </p>
-                <p className="mt-1 font-body text-[12px] text-text-dim">
-                  {Math.floor(Math.max(0, game.hoursPlayed))}h × 10 XP
-                </p>
-              </div>
-              <div className="rounded-lg border border-line bg-bg-main/60 p-3">
-                <p className="font-pixel text-[11px] uppercase leading-relaxed tracking-wide text-text-dim">
-                  100% Bonus
-                </p>
-                <p
-                  className={[
-                    'mt-1.5 font-pixel text-sm',
-                    xp.completion100Bonus > 0
-                      ? 'text-accent-coral'
-                      : 'text-text-dim',
-                  ].join(' ')}
-                >
-                  +{xp.completion100Bonus} XP
-                </p>
-                <p className="mt-1 font-body text-[12px] text-text-dim">
-                  {game.completed100Percent
+              <XpBreakdownItem
+                label="Base XP"
+                value={`+${xp.baseXP} XP`}
+                valueClassName="text-accent-green"
+                helper="Game completed"
+              />
+              <XpBreakdownItem
+                label="Hours Bonus"
+                value={`+${xp.hoursBonus} XP`}
+                valueClassName="text-accent-yellow"
+                helper={`${xp.hoursBonus / XP_RULES.hoursBonusPerHour}h × ${XP_RULES.hoursBonusPerHour} XP`}
+              />
+              <XpBreakdownItem
+                label="100% Bonus"
+                value={`+${xp.completion100Bonus} XP`}
+                valueClassName={
+                  xp.completion100Bonus > 0
+                    ? 'text-logo-yellow'
+                    : 'text-text-dim'
+                }
+                helper={
+                  game.completed100Percent
                     ? 'Full completion bonus'
-                    : 'Not 100% completed'}
-                </p>
-              </div>
+                    : 'Not 100% completed'
+                }
+              />
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-bg-main/60 px-3 py-2.5">

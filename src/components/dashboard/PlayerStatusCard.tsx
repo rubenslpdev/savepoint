@@ -12,11 +12,7 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
   const progress = getLevelProgress(totalXP)
 
   return (
-    <PixelCard
-      variant="purple"
-      padding="lg"
-      className="border-4 border-accent-yellow bg-surface-purple"
-    >
+    <PixelCard padding="lg" borderClassName="border-4 border-accent-yellow">
       <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-8">
         <div className="flex items-center gap-5 sm:gap-6">
           <div className="relative shrink-0">
@@ -64,7 +60,7 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
             <h2 className="break-words font-pixel text-xl font-bold leading-tight tracking-wide text-text-main sm:text-3xl lg:text-4xl">
               {profile.playerName}
             </h2>
-            <p className="mt-1.5 font-pixel text-[12px] leading-relaxed tracking-wide text-accent-yellow sm:text-[12px]">
+            <p className="mt-1.5 font-pixel text-[12px] leading-relaxed tracking-wide text-accent-yellow">
               {progress.rankTitle}
             </p>
             <p className="mt-2 max-w-sm font-body text-[13px] leading-relaxed text-text-dim sm:text-sm">
@@ -84,7 +80,7 @@ export function PlayerStatusCard({ profile }: PlayerStatusCardProps) {
               </p>
             </div>
             <div className="text-right">
-              <p className="font-pixel text-[12px] leading-relaxed text-text-main sm:text-[12px]">
+              <p className="font-pixel text-[12px] leading-relaxed text-text-main">
                 XP {progress.xpIntoLevel} / {progress.xpForNextLevel}
               </p>
               <p className="mt-1 font-body text-[12px] leading-none text-text-dim">

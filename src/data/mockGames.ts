@@ -4,7 +4,6 @@ import type {
   GameCatalogEntry,
   PlayerProfile,
 } from '../types/game'
-import { getPlayerAvatarDataUri } from '../utils/pixelArt'
 
 /** Reliable Steam CDN portrait cover art. */
 export function getSteamCoverUrl(appId: number): string {
@@ -422,116 +421,10 @@ const RPG_FANATIC_GAMES: Game[] = [
   }),
 ]
 
-const INDIE_EXPLORER_GAMES: Game[] = [
-  gameFromCatalog('hollow-knight', {
-    platform: 'PC',
-    hoursPlayed: 38,
-    rating: 5,
-    completed100Percent: true,
-    completionDate: '2023-06-11',
-    review:
-      'A hand-drawn world full of secrets and tight combat. It somehow keeps getting better the deeper you go.',
-  }),
-  gameFromCatalog('celeste', {
-    platform: 'PC',
-    hoursPlayed: 24,
-    rating: 5,
-    completed100Percent: true,
-    completionDate: '2023-10-03',
-    review:
-      'Precision platforming with a surprisingly warm story. Every death felt like a lesson.',
-  }),
-  gameFromCatalog('hades', {
-    platform: 'Switch',
-    hoursPlayed: 46,
-    rating: 5,
-    completed100Percent: false,
-    completionDate: '2024-01-27',
-    review:
-      'The combat loop is addictive and the voice acting makes every run feel fresh.',
-  }),
-  gameFromCatalog('stardew-valley', {
-    platform: 'PC',
-    hoursPlayed: 85,
-    rating: 5,
-    completed100Percent: false,
-    completionDate: '2024-05-19',
-    review:
-      'A cozy farm sim that quietly eats entire weekends. My farm became a second home.',
-  }),
-  gameFromCatalog('disco-elysium', {
-    platform: 'PC',
-    hoursPlayed: 42,
-    rating: 5,
-    completed100Percent: true,
-    completionDate: '2024-08-30',
-    review:
-      'The best-written RPG I have ever played. Every conversation is a small revelation.',
-  }),
-  gameFromCatalog('outer-wilds', {
-    platform: 'PC',
-    hoursPlayed: 27,
-    rating: 5,
-    completed100Percent: false,
-    completionDate: '2024-12-14',
-    review:
-      'Knowledge is the only upgrade. The moment the solar system clicked into place was unforgettable.',
-  }),
-  gameFromCatalog('cuphead', {
-    platform: 'PC',
-    hoursPlayed: 18,
-    rating: 4,
-    completed100Percent: false,
-    completionDate: '2025-01-08',
-    review:
-      'Gorgeous 1930s animation and tough-as-nails boss fights. Hard but never unfair.',
-  }),
-  gameFromCatalog('sea-of-stars', {
-    platform: 'Switch',
-    hoursPlayed: 34,
-    rating: 4,
-    completed100Percent: true,
-    completionDate: '2025-03-21',
-    review:
-      'A love letter to classic JRPGs with modern pacing and fantastic pixel art.',
-  }),
-  gameFromCatalog('undertale', {
-    platform: 'PC',
-    hoursPlayed: 12,
-    rating: 5,
-    completed100Percent: true,
-    completionDate: '2025-06-02',
-    review:
-      'Short, clever, and full of heart. It uses the language of RPGs in ways I did not expect.',
-  }),
-  gameFromCatalog('tunic', {
-    platform: 'Switch',
-    hoursPlayed: 19,
-    rating: 4,
-    completed100Percent: false,
-    completionDate: '2026-02-20',
-    review:
-      'A tiny fox, a mysterious manual, and a world built around discovery. Charming from start to finish.',
-  }),
-]
-
-export const MOCK_PROFILES: readonly PlayerProfile[] = [
-  {
-    id: 'rpg-fanatic',
-    name: 'RPG Fanatic',
-    playerName: 'EdgeLord420',
-    tagline: 'Epic quests, deep builds, and 100-hour save files.',
-    avatar: portrait,
-    games: RPG_FANATIC_GAMES,
-  },
-  {
-    id: 'indie-explorer',
-    name: 'Indie Explorer',
-    playerName: 'Milo',
-    tagline: 'Handcrafted worlds, bold ideas, and hidden gems.',
-    avatar: getPlayerAvatarDataUri('Milo'),
-    games: INDIE_EXPLORER_GAMES,
-  },
-]
-
-export const DEFAULT_PROFILE_ID = MOCK_PROFILES[0].id
+export const DEFAULT_PROFILE: PlayerProfile = {
+  id: 'rpg-fanatic',
+  playerName: 'EdgeLord420',
+  tagline: 'Epic quests, deep builds, and 100-hour save files.',
+  avatar: portrait,
+  games: RPG_FANATIC_GAMES,
+}
